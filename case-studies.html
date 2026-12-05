@@ -38,6 +38,14 @@
 </div></section>
 
 <section class="section-block"><div class="content-container">
+<h2 class="section-heading">4. ZATCA Phase 2 e-invoicing bridge for Salla</h2>
+<p class="section-subtext">Node, TypeScript, the ZATCA Fatoora sandbox, Salla.</p>
+<p style="line-height:1.8;max-width:760px">A store inside a ZATCA integration wave has to clear its invoices through Fatoora. This project is a bridge that does that work end to end for a Salla store: CSR onboarding, the compliance documents, a production CSID, then standard B2B invoices cleared through the clearance endpoint, with monotonic invoice sequencing so a document can never be reused or skipped.</p>
+<p class="honest-note">Limits, stated plainly: verified against the ZATCA developer-portal sandbox on 5 December 2026. CSR onboarding works, all six compliance documents are accepted, a production CSID is issued for the test VAT, and standard B2B invoices clear with 202 CLEARED. Simplified B2C reporting does not work yet: the reporting endpoint rejects the document with a signed-properties hashing error. Nothing has been tested against production Fatoora or with a real taxpayer's credentials.</p>
+<div class="hero-actions" style="margin-top:20px"><a class="btn-outline" href="https://zatca-salla-bridge.vercel.app">Live demo</a><a class="btn-outline" href="https://github.com/ZiadtahaM/zatca-salla-bridge">Bridge source</a></div>
+</div></section>
+
+<section class="section-block"><div class="content-container">
 <h2 class="section-heading">What this means for your project</h2>
 <div class="honest-grid">
 <article class="honest-card"><h3>Business websites</h3><p>Responsive restaurant, business and portfolio pages, with a clear content structure and contact path.</p></article>

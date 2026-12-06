@@ -1,0 +1,57 @@
+<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>BAYT - Ziad Taha</title><meta name=description content="BAYT: a WhatsApp revenue-quality layer for Egyptian real-estate agencies. Next.js manager dashboard, NestJS API, queued worker, PostgreSQL."><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"><style>
+:root{--ink:#1c1a17;--cream:#f7f1ea;--mute:#6f665c;--line:#e3d8c9;--acc:#b4532a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:Inter,system-ui,sans-serif;line-height:1.62;-webkit-font-smoothing:antialiased}
+a{color:var(--acc)}
+nav{position:sticky;top:0;z-index:9;display:flex;gap:20px;align-items:center;padding:14px 22px;background:rgba(247,241,234,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);overflow-x:auto;white-space:nowrap}
+nav b{font-family:Fraunces,Georgia,serif;font-size:1.05rem;margin-right:auto;letter-spacing:-.01em}
+nav a{text-decoration:none;font-size:.9rem;color:var(--mute)}
+nav a:hover{color:var(--acc)}
+nav a.on{color:var(--ink);font-weight:600}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+.crumb{font-size:13px;color:var(--mute);padding:26px 0 0;letter-spacing:.02em}
+.crumb a{color:var(--mute);text-decoration:none}
+.crumb a:hover{color:var(--acc)}
+h1{font-family:Fraunces,Georgia,serif;font-size:clamp(2.2rem,6vw,4rem);line-height:1.02;margin:18px 0 14px;letter-spacing:-.022em;font-weight:700}
+.sub{font-size:1.15rem;color:var(--mute);max-width:780px;margin:0 0 20px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 30px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 13px;font-size:13.5px;color:#4a443c}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) 318px;gap:46px;align-items:start;padding-bottom:40px}
+.hero{width:100%;border-radius:18px;display:block;box-shadow:0 24px 60px rgba(0,0,0,.16);margin:0 0 30px}
+.lead{font-size:1.16rem;line-height:1.62;color:#2e2a25;margin:0 0 6px}
+h2{font-family:Fraunces,Georgia,serif;font-size:1.55rem;margin:40px 0 12px;font-weight:700;letter-spacing:-.012em}
+article p{margin:0 0 14px;font-size:1.03rem;color:#2e2a25}
+article ul{margin:0 0 16px;padding-left:20px}
+article li{margin:0 0 10px;font-size:1.02rem;color:#2e2a25}
+figure{margin:28px 0 0}
+figure img{width:100%;border-radius:12px;border:1px solid var(--line);display:block}
+figcaption{font-size:13px;color:var(--mute);margin-top:9px}
+figure.mobile{max-width:330px}
+.note{background:#fff;border:1px solid var(--line);border-left:3px solid var(--acc);border-radius:10px;padding:18px 20px;margin:14px 0 0;color:#3f3a33;font-size:15px;line-height:1.6}
+.card{position:sticky;top:82px;border:1px solid var(--line);background:#fff;border-radius:16px;padding:22px 22px 24px}
+.card h3{font-family:Fraunces,Georgia,serif;font-size:1.1rem;margin:0 0 4px;font-weight:700}
+.card .who{font-size:13px;color:var(--mute);margin:0 0 6px}
+.card dt{font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:#8a7f70;margin:16px 0 4px}
+.card dd{margin:0;font-size:14.5px;color:#2e2a25}
+.card .stack span{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:12.5px;margin:0 5px 6px 0;color:#4a443c}
+.card .links a{display:block;margin:12px 0 0;font-weight:600;text-decoration:none;border-bottom:1px solid #ecdcc8;padding-bottom:2px;font-size:14.5px}
+.card .links a:hover{color:var(--ink)}
+.pager{display:flex;justify-content:space-between;gap:24px;border-top:1px solid var(--line);padding:26px 0 80px;font-size:15px}
+.pager a{text-decoration:none;color:var(--ink);font-weight:600}
+.pager span{color:var(--mute);font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;display:block;margin-bottom:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:38px 30px;padding:26px 0 80px}
+.item{text-decoration:none;color:inherit;display:block}
+.cover{border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 16px 40px rgba(0,0,0,.07);background:#100e0b}
+.cover img{width:100%;display:block;transition:transform .45s ease}
+.item:hover .cover img{transform:scale(1.025)}
+.meta{display:flex;justify-content:space-between;align-items:baseline;margin:15px 0 0}
+.badge{font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--acc);font-weight:700}
+.year{font-size:12px;color:#9a8f80}
+.item h2{font-size:1.32rem;margin:7px 0 6px}
+.item p{color:var(--mute);font-size:14.5px;margin:0 0 12px;line-height:1.5}
+.item .chips{margin:0}
+.item .chip{font-size:12.5px;padding:3px 11px;background:transparent}
+.lede{max-width:760px;color:var(--mute);font-size:1.1rem;margin:0 0 6px}
+@media(max-width:900px){.cols{grid-template-columns:1fr;gap:30px}.card{position:static;order:2}.grid{grid-template-columns:1fr;gap:34px}}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.9em;background:#fff;border:1px solid var(--line);border-radius:4px;padding:1px 5px}
+</style></head><body><nav><b>Ziad Taha</b><a href="../work.html" class=on>Work</a><a href="../projects.html">Projects</a><a href="../case-studies.html">Case studies</a><a href="../demos.html">Demos</a><a href="../services.html">Services</a><a href="mailto:ziad.taha3456@gmail.com">Contact</a></nav><div class=wrap><p class=crumb><a href="../work.html">Work</a> &nbsp;/&nbsp; BAYT</p><h1>BAYT</h1><p class=sub>A WhatsApp revenue-quality layer for Egyptian real-estate agencies: every broker conversation scored, coached and measured, with a manager dashboard that shows which leads are being worked and which are being dropped.</p><div class=chips><span class=chip>Next.js 15</span><span class=chip>NestJS 11</span><span class=chip>TypeScript</span><span class=chip>PostgreSQL / Prisma</span><span class=chip>BullMQ / Redis</span></div><div class=cols><article><img class=hero src="../assets/work/boards/bayt.jpg" alt="BAYT"><p class=lead>Real-estate leads in Egypt arrive on WhatsApp and then go quiet. Nobody knows which broker answered, how fast, or what was promised. BAYT sits after the lead lands: it scores each conversation on things that can be counted, coaches in Egyptian Arabic, holds pricing and compliance lines, escalates to the manager when a lead stalls, and records what actually happened to the buyer.</p><h2>What it does</h2><ul><li>A manager dashboard: clients, leads in and out, messages sent, response rate, conversion, and a quality score for each broker.</li><li>A broker desk: the conversation queue, buyer context, inventory, an AI reply suggestion, call outcomes and viewings on one screen.</li><li>Deterministic quality scoring per conversation, built from measurable signals rather than a model&#x27;s opinion.</li><li>Coaching in Egyptian Arabic, so the suggestion sounds like the broker, not like a form letter.</li><li>Pricing and compliance guardrails that a suggested reply cannot cross.</li><li>Escalation to the manager when a conversation stalls, goes cold, or breaks a rule.</li><li>Lead outcomes recorded - viewings, call results, status - so a score can be checked against what happened.</li></ul><h2>Architecture and stack</h2><ul><li>A pnpm monorepo with three apps: <code>api</code> (NestJS 11), <code>boss</code> (the Next.js 15 manager dashboard) and <code>worker</code> (BullMQ queue consumers).</li><li>Shared libraries for scoring algorithms, security, AI core, retrieval and resilience, plus provider integrations for Aqarmap, Dubizzle, Property Finder, Twilio Voice, Whisper and ElevenLabs.</li><li>PostgreSQL through Prisma with pgvector, and Redis for queues and rate limiting.</li><li>A demo authentication mode, so the whole stack runs locally against seeded data without any real customer records.</li></ul><h2>The hard parts</h2><p>Message status that does not lie. In the API, <code>ACCEPTED</code> means BAYT saved the message and handed it to the provider. It does not mean WhatsApp delivered it. A provider adapter has to move the record through <code>SENT_TO_PROVIDER</code>, <code>DELIVERED</code>, <code>READ</code> or <code>FAILED</code>, and the dashboard has to show the provider-backed state. Otherwise a broker sees &quot;sent&quot; for a message that never left the building and calls a lead twice.</p><p>Refusing to boot on fake secrets. Production needs a unique JWT secret of at least 32 characters, real webhook and provider secrets, a configured rate-limit backend, durable PostgreSQL and observable queue processing. The application is built to fail closed instead of starting on development defaults, because the failure mode of the other choice is a live tenant running on a dummy key.</p><p>Selling before billing exists. Plans, subscriptions, a usage ledger, payment events, quotas and failed-payment handling are not built. Until they are, the honest shape of this product is a controlled design-partner beta with the limits written down, not a subscription page.</p><h2>What is not done</h2><p>BAYT is not deployed. It runs locally against seeded demo data, and the beta needs a WhatsApp provider number and a paid host before a real agency can be put on it. The release pipeline is specified - type checking, unit tests, live tenant-isolation tests, load tests, Playwright end-to-end runs and a frontend build check - and a placeholder command is not allowed to count as a passing gate.</p><figure><img src="../assets/work/shots/bayt-d.jpg" alt="BAYT broker desk" loading=lazy><figcaption>The broker desk: conversation queue, buyer context and inventory on one screen.</figcaption></figure><div class=note>These screens are captures of the app running locally against seeded demo data, from the project&#x27;s own UI review set. The agency, the brokers and the phone numbers in them are test data, not clients.</div></article><aside class=card><h3>Work card</h3><p class=who>Ziad Taha &middot; 2026</p><dl><dt>Type</dt><dd>Own build</dd><dt>How it started</dt><dd>Built as a product for Egyptian real-estate agencies, not a client job</dd><dt>Stack</dt><dd class=stack><span>Next.js 15</span><span>NestJS 11</span><span>TypeScript</span><span>PostgreSQL / Prisma</span><span>BullMQ / Redis</span></dd><dt>Status</dt><dd>Runs locally with demo data. Not deployed yet; the beta needs a WhatsApp provider number and a paid host.</dd></dl><div class=links><a href="../case-studies.html">Case study</a></div></aside></div><div class=pager><a href="as-shifa-ehr.html"><span>Previous</span>As-Shifa EHR</a><a href="celestial-cartographer.html" style="text-align:right"><span>Next</span>Celestial Cartographer</a></div></div></body></html>

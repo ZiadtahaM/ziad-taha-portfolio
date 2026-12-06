@@ -4,7 +4,7 @@
 <h1>ZATCA Phase 2 e-invoicing bridge</h1>
 <p class=sub>An open-source bridge that takes Salla store orders and produces ZATCA-compliant Phase 2 e-invoices: signed, QR-coded, cleared and reported to Fatoora.</p>
 <div class=meta><span>Node.js</span><span>TypeScript</span><span>Express</span><span>SQLite / PostgreSQL</span><span>XAdES-BES</span><span>ZATCA Phase 2</span></div>
-<p class=links><a href="https://github.com/ZiadtahaM/zatca-salla-bridge" target="_blank" rel="noopener">Repository</a><a href="https://zatca-salla-bridge.vercel.app/portal" target="_blank" rel="noopener">Live merchant portal</a></p>
+<p class=links><a href="https://github.com/ZiadtahaM/zatca-salla-bridge" target="_blank" rel="noopener">Repository</a><a href="https://zatca-salla-bridge.vercel.app/portal" target="_blank" rel="noopener">Merchant portal (needs a Salla merchant session)</a></p>
 
 <h2>What it is</h2>
 <p class=lede>Saudi e-commerce runs on Salla, and every merchant selling there has to issue invoices that satisfy ZATCA's Phase 2 rules: a cryptographic stamp, a hash chain that cannot have gaps, a QR code carrying nine specific tags, and a submission to Fatoora that must be cleared (B2B) or reported (B2C) within a deadline. This project is the piece between the store and the tax authority. It listens to Salla webhooks, builds the UBL invoice, signs it, and manages the submission, retries and audit trail.</p>
@@ -103,5 +103,5 @@ POST /api/v1/sign-and-submit          sign and submit in one call</code></pre>
 </ul>
 
 <h2>Honest notes</h2>
-<p>This is a working sandbox implementation, not a certified product. The README's status block is the source of truth and is kept current: onboarding, compliance checks and B2B clearance pass; simplified B2C reporting does not; nothing has been run against production Fatoora or with a real taxpayer's credentials. There is a live merchant portal at <a href="https://zatca-salla-bridge.vercel.app/portal" target="_blank" rel="noopener">zatca-salla-bridge.vercel.app/portal</a> for looking at the interface, and the code is public on GitHub.</p>
+<p>This is a working sandbox implementation, not a certified product. The README's status block is the source of truth and is kept current: onboarding, compliance checks and B2B clearance pass; simplified B2C reporting does not; nothing has been run against production Fatoora or with a real taxpayer's credentials. There is a live merchant portal at <a href="https://zatca-salla-bridge.vercel.app/portal" target="_blank" rel="noopener">zatca-salla-bridge.vercel.app/portal (answers UNAUTHORIZED without a merchant session)</a> for looking at the interface, and the code is public on GitHub.</p>
 </div></body></html>

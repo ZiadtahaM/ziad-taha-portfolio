@@ -51,7 +51,7 @@
 <p style="line-height:1.8;max-width:760px">Real-estate leads in Egypt arrive on WhatsApp and then disappear: no scoring, no coaching, no record of what the broker promised. BAYT sits after the lead lands and makes that conversation measurable - deterministic quality scoring, Masri-aware coaching, pricing and compliance guardrails, manager escalation, showings, and lead outcomes that can be counted.</p>
 <p style="line-height:1.8;max-width:760px">Two decisions matter more than the feature list. Outbound status is explicit: ACCEPTED means BAYT persisted the message and handed it to the provider, not that WhatsApp delivered it, and provider adapters have to move the record through SENT_TO_PROVIDER, DELIVERED, READ or FAILED. And the application refuses to boot on dummy secrets: production needs a unique JWT secret of at least 32 characters, real webhook secrets, a rate-limit backend, durable PostgreSQL and observable queue processing.</p>
 <p class="honest-note">Limits, stated plainly: this is a design-partner beta, not a finished product. The repository's own boundary note says subscription billing and entitlements are not deployed, so it should be sold only as a controlled beta with its limitations on the table. The full flow has not run on a client's live traffic, and it is not a replacement for the WhatsApp Business Platform or a full CRM.</p>
-<div class="hero-actions" style="margin-top:20px"><a class="btn-outline" href="https://github.com/ZiadtahaM/bayt-reconstructed">BAYT source</a></div>
+
 </div></section>
 
 <section class="section-block"><div class="content-container">

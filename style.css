@@ -1141,3 +1141,7 @@ body {
     .metrics-strip { padding: 18px; gap: 12px; }
     .nav-container { padding: 0 12px; }
 }
+
+html { overflow-x: hidden; }
+.hero { overflow: hidden; }
+.project-showcase-card { max-width: 100%; }

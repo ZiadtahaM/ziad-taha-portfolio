@@ -1,0 +1,98 @@
+<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>FaceMark - graduation project - Ziad Taha</title><meta name=description content="A student attendance system built around face recognition: a typed NestJS API, a Python FastAPI recognition service, a hand-written circuit breaker and a Bitcask-style write-ahead log for face embeddings.">
+<style>:root{--ink:#1c1a17;--cream:#f7f1ea;--acc:#b4532a}*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:Inter,system-ui,sans-serif;line-height:1.65}.w{max-width:860px;margin:0 auto;padding:28px 20px 80px}a{color:var(--acc)}h1{font-family:Fraunces,Georgia,serif;font-size:clamp(1.9rem,5.5vw,2.9rem);line-height:1.12;margin:.4em 0 .2em}.sub{color:#5b554d;margin:0 0 22px;font-size:1.05rem}h2{font-family:Fraunces,Georgia,serif;margin-top:42px;font-size:1.5rem}h3{font-size:1.05rem;margin:22px 0 6px}code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}pre{background:#1c1a17;color:#f7f1ea;padding:14px 16px;border-radius:10px;overflow:auto;font-size:13px;line-height:1.5}code{background:#efe7db;padding:1px 5px;border-radius:4px;font-size:.9em}pre code{background:none;padding:0;color:inherit}ul{padding-left:22px}li{margin:6px 0}.lede{font-size:1.12rem}.box{background:#fff;border:1px solid #e6dccd;border-radius:14px;padding:16px 20px;margin:18px 0}.box h3{margin-top:0}.ok{color:#15803d;font-weight:600}.bad{color:#b91c1c;font-weight:600}.warn{color:#b45309;font-weight:600}.meta{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px}.meta span{border:1px solid #cfc6b8;border-radius:999px;padding:3px 12px;font-size:13px;color:#5b554d}.links a{display:inline-block;margin:0 14px 8px 0;font-weight:600}.note{font-size:14.5px;color:#5b554d}.shot{width:100%;border-radius:14px;border:1px solid #e0d5c5;display:block;margin:14px 0 6px}.cap{font-size:13px;color:#6b6257;margin:0 0 22px}</style></head><body><div class=w>
+<a href="../projects.html">&larr; Projects</a>
+<h1>FaceMark</h1>
+<p class=sub>A student attendance system built around face recognition: a typed NestJS API, a separate Python recognition service, and a write-ahead log for face embeddings. My graduation project.</p>
+<div class=meta><span>NestJS 10</span><span>TypeScript (strict)</span><span>FastAPI</span><span>DeepFace / Facenet512</span><span>MySQL</span><span>Docker</span></div>
+<p class=links><a href="https://ziadtaham.github.io/FaceMark/" target="_blank" rel="noopener">Project page</a><a href="https://github.com/ZiadtahaM/FaceMark" target="_blank" rel="noopener">Source on GitHub</a><a href="https://huggingface.co/spaces/ZiadtahaM/facemark" target="_blank" rel="noopener">Architecture note on Hugging Face</a></p>
+<p class=note>The code is public, so everything below can be read in the repository. There is no hosted instance of the API running today, and this page does not pretend otherwise.</p>
+
+<img class=shot src="../assets/case/facemark-project.png" alt="FaceMark project page with the test run and the architecture diagram">
+<p class=cap>The project page: what is verified, the three-tier architecture, the stack table and the endpoint list.</p>
+
+<h2>What it is</h2>
+<p class=lede>Attendance software for a school or university course, where the student is identified by their face instead of a card or a signature. An administrator enrols students with a few photos, a staff member opens the camera on a laptop and marks a class, and the student can see their own record and export it. Three roles, three interfaces, one API.</p>
+
+<h2>What it does</h2>
+<ul>
+<li><strong>Accounts and roles</strong> for admin, staff and student, with JWT login, refresh-token rotation and bcrypt password hashing.</li>
+<li><strong>Role guards</strong> on the API, so a student token cannot reach staff or admin endpoints even if the interface is bypassed.</li>
+<li><strong>Courses and enrolment</strong>: create a course, enrol students, list who is in it.</li>
+<li><strong>Face enrolment</strong>: several photos per student are uploaded in one request and turned into embeddings.</li>
+<li><strong>Marking attendance</strong>: the staff screen captures a webcam frame, sends it to the API, and the API asks the recognition service who it is. Bulk marking and manual override exist for the cases where the camera gets it wrong.</li>
+<li><strong>Reports and exports</strong>: per-course attendance and per-student history, an alert when a student's attendance in a course drops below a threshold (75% by default), and CSV or Excel export generated in the browser from the report data.</li>
+<li><strong>Swagger docs</strong> generated from the code, plus a health endpoint for readiness checks.</li>
+</ul>
+
+<h2>Architecture and stack</h2>
+<pre><code>Browser screens (HTML/CSS/JS)
+  admin, staff and student pages, webcam capture, reports
+        |  HTTP REST + JWT
+NestJS API
+  auth, users, courses, attendance, vision behind the circuit breaker
+        |  HTTP, wrapped in the circuit breaker
+FastAPI recognition service
+  DeepFace + Facenet512, embeddings stored in the write-ahead log
+        |
+MySQL</code></pre>
+<ul>
+<li><strong>NestJS 10</strong> in TypeScript with strict compilation, TypeORM over MySQL, Passport JWT, Helmet and IP rate limiting on the auth routes.</li>
+<li><strong>FastAPI</strong> recognition service in Python, using DeepFace with the Facenet512 model for embeddings and cosine distance for matching.</li>
+<li><strong>Custom write-ahead log</strong> for the embeddings, written from scratch rather than pulled from a library: an append-only file with a CRC32-checked header, an in-memory key directory, crash recovery by replaying the log, and compaction.</li>
+<li><strong>Hand-written circuit breaker</strong> around every call from the API to the recognition service.</li>
+<li><strong>Docker</strong> for both services, a Render manifest, and a CI pipeline that builds the API, runs the tests, compiles the Python service, runs its unit tests and checks that no <code>.env</code> file has been committed.</li>
+</ul>
+
+<h2>The hard parts</h2>
+<h3>Staying up when the recognition service is not</h3>
+<p>The API is the thing a teacher uses in a classroom. If the recognition service hangs, an unprotected API waits on it, the request pool fills up, and marking attendance stops working entirely - including the manual path that does not need the camera at all. So every call to the Python service goes through a breaker that counts consecutive failures, opens after three, fails fast with a 503 while open, and probes a single request after fifteen seconds before closing again. Each call also runs against its own timeout budget, so a slow service cannot hold a request open indefinitely.</p>
+<pre><code>// src/common/resilience/circuit-breaker.ts
+if (this.state === CircuitState.OPEN) {
+  if (fallback) return fallback();
+  throw new ServiceUnavailableException(...);   // fail fast, no thread held
+}
+const result = await Promise.race([action(), timeout(this.timeoutMs)]);</code></pre>
+
+<h3>Storing face embeddings without losing them</h3>
+<p>The first version kept every student's embedding in one pickle file rewritten on each change. One crash during a write and the whole file is gone, which for enrolment data means every student has to stand in front of the camera again. The replacement is a Bitcask-style log: records are appended, each one carrying a 19-byte header with a CRC32, a timestamp, a tombstone flag and the key and value lengths; the index lives in memory; on startup the file is replayed from the beginning and any truncated or corrupt record ends the replay cleanly; and a compaction pass rewrites the log without the superseded versions. There is a migration path that converts the old pickle file into the log on first boot.</p>
+<pre><code># ai-service/wal_engine.py
+HEADER_FORMAT = "!IdBHI"        # CRC32, timestamp, tombstone, key length, value length
+HEADER_SIZE = struct.calcsize(HEADER_FORMAT)   # 19 bytes</code></pre>
+
+<h3>Authentication that fails closed</h3>
+<p>An early version of the auth module fell back to a default signing secret when <code>JWT_SECRET</code> was missing, which is the kind of default that quietly becomes a production vulnerability. Both the signer and the strategy now read the secret from config and throw at startup if it is missing or shorter than 32 characters. No fallback, no silent downgrade.</p>
+
+<img class=shot src="../assets/case/facemark-space.png" alt="The FaceMark architecture note on Hugging Face">
+<p class=cap>The short architecture note on Hugging Face: the four decisions that shaped the build, and links to the source.</p>
+
+<h2>What is verified, and what is not</h2>
+<div class=box>
+<h3>Verified by running it</h3>
+<ul>
+<li><span class=ok>Pass</span> - fresh clone of the <code>backend</code> branch, <code>npm ci</code> and <code>npm run build</code> both complete with strict TypeScript.</li>
+<li><span class=ok>Pass</span> - <code>npx jest --ci</code>: 9 suites, 45 tests pass in about 9 seconds (auth, users, courses, attendance, vision).</li>
+<li><span class=ok>Pass</span> - <code>python3 -m unittest test_wal_engine</code>: 3 tests pass (write and read back, crash recovery, compaction) on plain Python with no TensorFlow involved.</li>
+<li><span class=ok>Green</span> - the CI pipeline's last run on this branch (28 November 2026) passed all three jobs.</li>
+</ul>
+<h3>Not verified</h3>
+<ul>
+<li><span class=bad>No live API</span> - there is no running deployment. The production URL the front-end client falls back to returns 404 today, and nothing on this page is measured against a hosted instance.</li>
+<li><span class=bad>No real database</span> - the tests run against mocks. No MySQL instance has been exercised in production.</li>
+<li><span class=bad>No real-face run</span> - recognition end to end on actual photographs was not run here; it needs TensorFlow, the DeepFace weights and a labelled set of faces.</li>
+<li><span class=warn>No accuracy figure</span> - none is claimed anywhere, because none has been measured on a labelled set.</li>
+<li><span class=warn>Detection is skipped</span> - the recognition service embeds the frame it is handed (<code>detector_backend="skip"</code>, frame converted to grayscale), so the caller has to send a framed face. There is no detection-and-crop step inside the service.</li>
+<li><span class=warn>Open handle</span> - Jest finishes green but warns that something keeps the process alive after the run. Noted, not yet fixed.</li>
+</ul>
+</div>
+
+<h2>What is next</h2>
+<ul>
+<li>Stand the API and the recognition service up on free tiers with a handful of pre-enrolled sample students, so the enrolment and marking flow can be clicked through by anyone.</li>
+<li>Run recognition against a small labelled photo set and publish the numbers, including the ones that look bad.</li>
+<li>Close the Jest open handle, and add the missing end-to-end test for the attendance path.</li>
+<li>Drop the legacy pickle migration once no deployment still needs it.</li>
+</ul>
+
+<h2>Honest notes</h2>
+<p>This is my graduation project, built across March to November 2026 and still the piece of work I point at when someone asks whether I can do more than a front end. The repository is public, so the circuit breaker, the write-ahead log and the guards can be read directly rather than taken on trust. What it is not: a production deployment, a measured recognition system, or a product with users. No accuracy, uptime or adoption numbers appear on this page, because none have been measured.</p>
+</div></body></html>

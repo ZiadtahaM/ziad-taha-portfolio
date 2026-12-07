@@ -55,7 +55,7 @@ for word in banned_buzzwords:
         buzzword_violations.append((word, len(matches)))
 
 # 2. Check for Domain Role & Authority Terms
-roles = ['Ziad Taha', 'Engineer', 'Systems']
+roles = ['Ziad Taha', 'Arabic-first', 'Angular']
 role_matches = {role: (role.lower() in html_content.lower()) for role in roles}
 
 # 3. Check for Operator Action Labels

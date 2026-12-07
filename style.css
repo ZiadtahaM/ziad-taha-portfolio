@@ -1155,3 +1155,5 @@ html { overflow-x: hidden; }
     .contact-info-panel, .contact-form-panel { max-width: 100%; }
     .contact-layout { width: 100%; }
 }
+
+.highlight-text { border-bottom: none; text-decoration: none; }

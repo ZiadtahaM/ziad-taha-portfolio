@@ -1130,3 +1130,14 @@ body {
         padding: 20px;
     }
 }
+/* mobile fit and hero underline, added after his commit */
+.container, .hero-container { width: 100%; min-width: 0; }
+.highlight-text { border-bottom: none; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.16em; text-decoration-color: var(--primary); }
+@media (max-width: 900px) {
+    .hero-title { font-size: clamp(1.9rem, 8.5vw, 2.8rem); letter-spacing: -0.5px; }
+    .hero-badge-wrapper { flex-wrap: wrap; justify-content: center; }
+    .hero-cta-group { gap: 10px; }
+    .hero-cta-group .btn { max-width: 100%; }
+    .metrics-strip { padding: 18px; gap: 12px; }
+    .nav-container { padding: 0 12px; }
+}

@@ -1145,3 +1145,8 @@ body {
 html { overflow-x: hidden; }
 .hero { overflow: hidden; }
 .project-showcase-card { max-width: 100%; }
+
+@media (max-width: 900px) {
+    .projects-grid { grid-template-columns: 1fr; }
+    .project-showcase-card { padding: 20px; }
+}

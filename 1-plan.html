@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The plan — Ziad Taha, 7 December 2026</title>
+<meta name="description" content="Four ways money arrives, ranked by how close each one is tonight. Your column, mine, two chains, one unblocker.">
+<meta name="theme-color" content="#0e5c4a">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --paper:#faf8f4; --card:#ffffff; --ink:#16181d; --muted:#6a6f77;
+    --rule:#e2ddd2; --green:#0e5c4a; --gold:#a97f3f; --soft:#f1ede4;
+  }
+  html{-webkit-text-size-adjust:100%}
+  body{
+    background:var(--paper); color:var(--ink);
+    font:15.5px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    padding:20px 16px 44px; max-width:640px; margin:0 auto;
+  }
+  .top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;
+       font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  h1{font-family:Georgia,"Iowan Old Style","Times New Roman",serif;font-size:34px;line-height:1.05;
+     letter-spacing:-.02em;margin:10px 0 8px;font-weight:600}
+  .lede{font-size:16px;color:#2c3037;margin-bottom:6px}
+  .stamp{font-size:12.5px;color:var(--muted);border-left:2px solid var(--gold);padding-left:10px;margin:14px 0 4px}
+  h2{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--green);
+     margin:26px 0 10px;padding-bottom:7px;border-bottom:1px solid var(--rule);font-weight:700}
+  .path{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:14px 14px;margin:0 0 10px}
+  .phead{display:flex;align-items:flex-start;gap:12px}
+  .rank{font-family:Georgia,serif;font-size:30px;line-height:1;color:var(--gold);min-width:22px}
+  .ptitle{font-size:18.5px;font-weight:650;line-height:1.2;letter-spacing:-.01em}
+  .pmeta{font-size:12px;color:var(--muted);margin-top:3px;letter-spacing:.02em}
+  .why{font-size:13.5px;color:#3a3f47;margin:8px 0 9px}
+  ol{list-style:none;counter-reset:s}
+  ol li{counter-increment:s;display:grid;grid-template-columns:16px 1fr auto;gap:8px;
+        padding:4px 0;font-size:14px;align-items:baseline;border-top:1px solid #f0ece3}
+  ol li:first-child{border-top:0}
+  ol li::before{content:counter(s);font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
+  .owner{font-size:10px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);
+         border:1px solid var(--rule);border-radius:20px;padding:2px 7px;white-space:nowrap}
+  .owner.you{color:#8a4b12;border-color:#e6c9a8;background:#fdf4e8}
+  .miss{margin-top:10px;background:var(--soft);border-left:3px solid var(--gold);
+        padding:8px 10px;font-size:13.5px;border-radius:0 8px 8px 0}
+  .miss b{color:#7a5316}
+  .target{font-size:12px;color:var(--muted);margin-top:9px;letter-spacing:.02em}
+  .own{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:4px 14px}
+  .orow{padding:9px 0;border-top:1px solid #f0ece3;font-size:13.5px;color:#2c3037}
+  .orow:first-child{border-top:0}
+  .owhich{font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--green);margin-bottom:2px}
+  .week{background:var(--card);border:1px solid var(--rule);border-radius:14px;overflow:hidden}
+  .wrow{display:grid;grid-template-columns:82px 1fr;gap:10px;padding:9px 14px;border-top:1px solid #f0ece3;font-size:14px}
+  .wrow:first-child{border-top:0}
+  .when{font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--green);padding-top:2px}
+  .wrow .t{color:var(--muted);font-size:12px;display:block;margin-top:2px}
+  .carry{list-style:none}
+  .carry li{display:grid;grid-template-columns:1fr;gap:1px;padding:8px 0;border-top:1px solid var(--rule);font-size:14px}
+  .carry li:first-child{border-top:0}
+  .carry .yours{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#8a4b12}
+  .chain{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:13px;margin-bottom:10px}
+  .ctitle{font-size:15px;font-weight:650;letter-spacing:.01em;margin-bottom:10px}
+  .ctitle span{color:var(--muted);font-weight:400}
+  .step{display:grid;grid-template-columns:14px 1fr auto;gap:9px;font-size:13.5px;padding:3px 0;align-items:baseline}
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--green);margin-top:7px}
+  .surface{font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);
+           border-bottom:1px dotted var(--rule);white-space:nowrap}
+  .breaks{margin-top:10px;font-size:13px;color:#7a5316;background:#fdf4e8;border-radius:8px;padding:8px 10px}
+  .one{background:var(--green);color:#f6f3ea;border-radius:14px;padding:20px 18px;margin-top:6px}
+  .one .k{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#bcd6cc}
+  .one .big{font-family:Georgia,serif;font-size:26px;line-height:1.2;margin:7px 0 8px}
+  .one p{font-size:14px;color:#dbe7e1}
+  footer{margin-top:30px;padding-top:14px;border-top:1px solid var(--rule);font-size:12px;color:var(--muted);line-height:1.6}
+  footer b{color:#3a3f47;font-weight:600}
+  a{color:var(--green)}
+</style>
+</head>
+<body>
+
+<div class="top"><span>Ziad Taha</span><span>7 Dec 2026 · 9:00 PM</span></div>
+<h1>The plan.</h1>
+<p class="lede">Four ways money arrives, closest first. Then your week, then mine, then the two chains that make it a system, then the one thing only you can unlock.</p>
+<p class="stamp">Everything on this page is true as of 9 PM tonight. Anything that does not exist is written as a step to build, not as something running.</p>
+
+<h2>1 · The money, closest first</h2>
+
+<div class="path">
+  <div class="phead"><div class="rank">1</div>
+    <div><div class="ptitle">A client invoice</div>
+    <div class="pmeta">5 steps · 1 missing · the outreach already exists</div></div></div>
+  <p class="why">137 leads scored, 69 WhatsApp messages written and prefilled, 50 Gulf leads, 2 letters out tonight. One yes becomes an invoice.</p>
+  <ol>
+    <li><span>Lead</span><span class="owner">done</span></li>
+    <li><span>First touch</span><span class="owner">running</span></li>
+    <li><span>Reply, inside the hour</span><span class="owner you">you</span></li>
+    <li><span>Scope and proposal, kit docs 02–04</span><span class="owner">done</span></li>
+    <li><span>Invoice through InstaPay</span><span class="owner you">missing</span></li>
+  </ol>
+  <div class="miss"><b>Missing step:</b> the number money lands in. Everything before it is built.</div>
+  <div class="target">Target: first paid invoice in 14 days.</div>
+</div>
+
+<div class="path">
+  <div class="phead"><div class="rank">2</div>
+    <div><div class="ptitle">A job offer</div>
+    <div class="pmeta">5 steps · nothing missing tonight</div></div></div>
+  <p class="why">The proof behind the applications is real: portfolio live with five screenshots, CV and references PDF, 25 pull requests opened today.</p>
+  <ol>
+    <li><span>Apply, three a day inside the Gmail cap</span><span class="owner">running</span></li>
+    <li><span>Proof: portfolio, CV, references, PRs</span><span class="owner">done</span></li>
+    <li><span>Answer a recruiter the same day</span><span class="owner you">you</span></li>
+    <li><span>Interview brief per company</span><span class="owner">me</span></li>
+    <li><span>Offer</span><span class="owner">—</span></li>
+  </ol>
+  <div class="target">Target: an interview inside 14 days. Advansys went at 20:44, Bask at 21:04, Chapter One staged.</div>
+</div>
+
+<div class="path">
+  <div class="phead"><div class="rank">3</div>
+    <div><div class="ptitle">A kit sale, $27</div>
+    <div class="pmeta">4 steps · 1 missing · the product is live</div></div></div>
+  <p class="why">Two Whop listings live at $27, delivery opened file by file tonight: 20 files Arabic, 11 English, every document the page promises.</p>
+  <ol>
+    <li><span>Product live and delivering</span><span class="owner">done</span></li>
+    <li><span>Traffic: reels, articles, link-in-bio</span><span class="owner">building</span></li>
+    <li><span>Card payment at checkout</span><span class="owner">done</span></li>
+    <li><span>Whop payout method</span><span class="owner you">unconfirmed</span></li>
+  </ol>
+  <div class="miss"><b>Missing step:</b> the one page that sends a stranger to the listing. It is being built tonight; it does not exist yet.</div>
+  <div class="target">Target: first sale 7 days after that page is live.</div>
+</div>
+
+<div class="path">
+  <div class="phead"><div class="rank">4</div>
+    <div><div class="ptitle">120 EGP a month</div>
+    <div class="pmeta">5 steps · 3 missing · furthest away</div></div></div>
+  <p class="why">The room is real and the funnel is written end to end, but a stranger cannot reach it yet and nobody can pay for it.</p>
+  <ol>
+    <li><span>Free checklist</span><span class="owner">text done</span></li>
+    <li><span>Capture page and three emails</span><span class="owner">not built</span></li>
+    <li><span>Discord room</span><span class="owner">2 members</span></li>
+    <li><span>120 EGP by InstaPay</span><span class="owner you">missing</span></li>
+    <li><span>Renewal and removal, day 27 and 31</span><span class="owner">ready</span></li>
+  </ol>
+  <div class="miss"><b>Missing steps:</b> the capture page on Systeme.io, the public checklist, and your InstaPay number.</div>
+  <div class="target">Target: first paying member in 14 days.</div>
+</div>
+
+<h2>2 · Everything you already own, and where it sits</h2>
+<div class="own">
+  <div class="orow"><div class="owhich">Path 1 · client</div><div>137 leads scored, 69 WhatsApp messages prefilled, 50 Gulf leads, 2 letters out tonight, kit docs 02–04, Bayt beta audited and unpiloted.</div></div>
+  <div class="orow"><div class="owhich">Path 2 · job</div><div>Portfolio live with 5 real screenshots and 3 preview builds, CV and references PDF, 25 pull requests today and 59 open, 22 dev.to articles.</div></div>
+  <div class="orow"><div class="owhich">Path 3 · kit</div><div>2 Whop listings at $27 with delivery verified, 11 Arabic and 7 English documents, 4 Gumroad drafts unpublished, 216 images, 13 reels and 3 more rendered tonight.</div></div>
+  <div class="orow"><div class="owhich">Path 4 · room</div><div>Discord server at 2 members, funnel document with 5 answers and 3 emails, checklist text, 214 transcripts read into 11 rules and 3 reel scripts, link-in-bio hub being built.</div></div>
+</div>
+
+<h2>3 · Your week, in order</h2>
+<div class="week">
+  <div class="wrow"><div class="when">Tonight<span class="t">2 min</span></div><div>Send the InstaPay number. One line, nothing else attached to it.</div></div>
+  <div class="wrow"><div class="when">Tomorrow<span class="t">15 min</span></div><div>Tap 10 of the 69 WhatsApp links. The list stays current on my side.</div></div>
+  <div class="wrow"><div class="when">Tomorrow<span class="t">5 min</span></div><div>Yes or no on the checklist going public. A no is a real answer.</div></div>
+  <div class="wrow"><div class="when">Wednesday<span class="t">10 min</span></div><div>The four Gumroad products: publish or delete. Nothing stays half-live.</div></div>
+  <div class="wrow"><div class="when">Thursday<span class="t">60 min</span></div><div>First session in the room, 9 PM, recorded, at 2 members or 12.</div></div>
+  <div class="wrow"><div class="when">Friday<span class="t">10 min</span></div><div>Read the week's numbers and pick one path to double.</div></div>
+</div>
+
+<h2>4 · What I carry, one line per line of yours</h2>
+<ul class="carry">
+  <li><span class="yours">Your number</span>Paid page and invoice template wired to it, tested with a 1 EGP transfer you approve first.</li>
+  <li><span class="yours">Your taps</span>69 links kept current, the 5 weak ones rewritten, 3 letters a day, every reply answered inside the hour, every tap logged.</li>
+  <li><span class="yours">Your checklist answer</span>Public page, Systeme.io capture, the three emails, all live.</li>
+  <li><span class="yours">Your Gumroad call</span>Listings corrected, dead drafts deleted, no product left in between.</li>
+  <li><span class="yours">Thursday session</span>Agenda, recording, review queue, day-27 and day-31 ledger.</li>
+  <li><span class="yours">Without you</span>Three applications a day, PR follow-ups, link-in-bio publish, article briefs in Frase, scheduling in Metricool, and the two letters that went out tonight under the wrong name, corrected and re-sent.</li>
+</ul>
+
+<h2>5 · The two chains</h2>
+
+<div class="chain">
+  <div class="ctitle">A · A reel to a stranger to 120 EGP a month</div>
+  <div class="step"><span class="dot"></span><span>Reel published</span><span class="surface">Metricool</span></div>
+  <div class="step"><span class="dot"></span><span>Bio link opens the hub</span><span class="surface">your site</span></div>
+  <div class="step"><span class="dot"></span><span>Free checklist, email captured</span><span class="surface">Systeme.io</span></div>
+  <div class="step"><span class="dot"></span><span>Free room, then Thursday session</span><span class="surface">Discord</span></div>
+  <div class="step"><span class="dot"></span><span>120 EGP transfer, screenshot, same-day approval</span><span class="surface">InstaPay</span></div>
+  <div class="step"><span class="dot"></span><span>Day 27 reminder, day 31 removal</span><span class="surface">ledger</span></div>
+  <div class="breaks">Breaks tonight at step 2 and step 3: the hub is not published and the capture page is not built.</div>
+</div>
+
+<div class="chain">
+  <div class="ctitle">B · A cold letter to a paid invoice</div>
+  <div class="step"><span class="dot"></span><span>Lead, scored from Google Maps</span><span class="surface">Maps</span></div>
+  <div class="step"><span class="dot"></span><span>First touch: a tap from your number, a form, or 3 letters</span><span class="surface">WhatsApp · email</span></div>
+  <div class="step"><span class="dot"></span><span>Reply, answered inside the hour</span><span class="surface">you</span></div>
+  <div class="step"><span class="dot"></span><span>Seven questions, then scope</span><span class="surface">kit doc 02</span></div>
+  <div class="step"><span class="dot"></span><span>Proposal</span><span class="surface">Proposal Studio</span></div>
+  <div class="step"><span class="dot"></span><span>Invoice paid</span><span class="surface">InstaPay</span></div>
+  <div class="step"><span class="dot"></span><span>Delivery, testimonial, next client</span><span class="surface">portfolio</span></div>
+  <div class="breaks">Breaks tonight at step 6, and at step 3 whenever your taps stop.</div>
+</div>
+
+<h2>6 · The one thing</h2>
+<div class="one">
+  <div class="k">Unblocks the most, costs you one line</div>
+  <div class="big">Your InstaPay number.</div>
+  <p>It is the last step of both money chains. Every other line on this page can run without you.</p>
+</div>
+
+<footer>
+  <b>Checked tonight, not remembered:</b> 25 pull requests opened today and 59 open (GitHub API); both Whop listings at $27 with their delivery files opened signed out; Discord invite, 2 members; Gumroad, 4 products unpublished at $19, $9, $9 and $29, zero sales; ziadtaha.business returns NXDOMAIN, so there is no custom domain yet and this page sits on your GitHub Pages site. Buying one is a purchase, so it is your call, not mine.
+</footer>
+
+</body>
+</html>

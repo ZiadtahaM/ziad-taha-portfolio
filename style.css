@@ -1150,3 +1150,8 @@ html { overflow-x: hidden; }
     .projects-grid { grid-template-columns: 1fr; }
     .project-showcase-card { padding: 20px; }
 }
+
+@media (max-width: 900px) {
+    .contact-info-panel, .contact-form-panel { max-width: 100%; }
+    .contact-layout { width: 100%; }
+}

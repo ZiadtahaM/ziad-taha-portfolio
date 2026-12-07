@@ -1,0 +1,96 @@
+<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>BAYT - WhatsApp quality layer for real-estate agencies - Ziad Taha</title><meta name=description content="BAYT: a multi-tenant WhatsApp layer for Egyptian real-estate agencies. Lead scoring, consent-gated outbound, deterministic listing matching, PDPL handling.">
+<style>:root{--ink:#1c1a17;--cream:#f7f1ea;--acc:#b4532a}*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:Inter,system-ui,sans-serif;line-height:1.65}.w{max-width:860px;margin:0 auto;padding:28px 20px 80px}a{color:var(--acc)}h1{font-family:Fraunces,Georgia,serif;font-size:clamp(1.9rem,5.5vw,2.9rem);line-height:1.12;margin:.4em 0 .2em}.sub{color:#5b554d;margin:0 0 22px;font-size:1.05rem}h2{font-family:Fraunces,Georgia,serif;margin-top:42px;font-size:1.5rem}h3{font-size:1.05rem;margin:22px 0 6px}code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}pre{background:#1c1a17;color:#f7f1ea;padding:14px 16px;border-radius:10px;overflow:auto;font-size:13px;line-height:1.5}code{background:#efe7db;padding:1px 5px;border-radius:4px;font-size:.9em}pre code{background:none;padding:0;color:inherit}ul{padding-left:22px}li{margin:6px 0}.lede{font-size:1.12rem}.box{background:#fff;border:1px solid #e6dccd;border-radius:14px;padding:16px 20px;margin:18px 0}.box h3{margin-top:0}.ok{color:#15803d;font-weight:600}.bad{color:#b91c1c;font-weight:600}.warn{color:#b45309;font-weight:600}.meta{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px}.meta span{border:1px solid #cfc6b8;border-radius:999px;padding:3px 12px;font-size:13px;color:#5b554d}.links a{display:inline-block;margin:0 14px 8px 0;font-weight:600}.note{font-size:14.5px;color:#5b554d}</style></head><body><div class=w>
+<a href="../projects.html">&larr; Projects</a>
+<h1>BAYT</h1>
+<p class=sub>A WhatsApp revenue-quality layer for Egyptian real-estate agencies: deterministic lead scoring, consent-gated outbound, listing matching and coaching, on top of the conversations brokers already have.</p>
+<div class=meta><span>TypeScript</span><span>NestJS</span><span>PostgreSQL + RLS</span><span>Prisma</span><span>pgvector</span><span>Playwright</span></div>
+<p class=links><span class=note>Repository is private. This page describes the system; no code or file dumps are published.</span></p>
+
+<h2>What it is</h2>
+<p class=lede>Egyptian real-estate agencies run on WhatsApp. A broker's phone holds hundreds of conversations, and the things that decide whether a deal closes - how fast the reply comes, whether the price quoted matches the listing, whether the lead asked not to be contacted again - are exactly the things nobody has time to track. BAYT sits after the message arrives: it scores the conversation, drafts a reply in Egyptian Arabic, checks the draft against policy before it can leave, matches the lead's stated requirements against real inventory, and measures what happened.</p>
+<p>It is deliberately not a WhatsApp Business Platform replacement and not a general CRM. The product boundary is the layer above the inbox.</p>
+
+<h2>What it does</h2>
+<ul>
+<li>Ingests conversations from WhatsApp through provider adapters, with HMAC-SHA256 signature verification, duplicate <code>wamid</code> rejection and dead-letter routing for failures.</li>
+<li>Keeps tenants separate at the database level: every request runs under a PostgreSQL session with <code>set_config('app.tenant_id', ...)</code>, and row-level security policies decide what the query can see. A two-tenant isolation test runs against real Postgres, not mocks.</li>
+<li>Separates an agency from a solo broker with a <code>TenantMode</code> enum and an <code>@AuthorizedBrokerScope()</code> guard: a solo tenant is blocked from agency-level commands such as team management, lead override and global tone settings.</li>
+<li>Drafts replies in Egyptian Arabic and holds them for approval; nothing goes out as the broker without an explicit approval step.</li>
+<li>Matches a lead's stated requirements to listings deterministically, and refuses to invent a fact: when the inventory does not contain what the draft needs, the chain raises an <code>InventoryFactMissingError</code> instead of filling the gap.</li>
+<li>Retrieves context in two supply modes: <code>EXCLUSIVE_ONLY</code> (only private, agency or developer inventory) or <code>ALL_SUPPLY</code> (including verified scraped units with links), over pgvector HNSW indexes.</li>
+<li>Cleans scraped inventory through five gates before it can be used: Egyptian E.164 phone validation, district price-per-m² sanity bands, SHA-256 deduplication, source-URL provenance probing, and a 30-day expiry.</li>
+<li>Ingests leads by email with per-tenant sub-addressing (<code>leads+&lt;tenantId&gt;@…</code>), normalising phone numbers and deduplicating on a processed-inbound record.</li>
+<li>Handles PDPL: consent is recorded per lead, revocation blocks outbound at the chain level, and erasure anonymises rather than deletes history.</li>
+<li>Carries correlation IDs and structured JSON logs through every request, plus a backup/restore drill script that checks integrity and reports RTO/RPO.</li>
+</ul>
+
+<h2>Architecture</h2>
+<pre><code>apps/
+  api     NestJS: auth, leads, conversations, inventory, boss, billing,
+          analytics, lead-imports, narrow-mvp (WhatsApp chain)
+  boss    manager surface: intervention, override, team scope
+  worker  queues, cron, outbound dispatch, retries
+packages/
+  ai-core  drafting, scoring, retrieval
+  auth     JWT, roles, tenant claims
+  ui-dom   shared interface primitives</code></pre>
+<p>The tenant is taken from the authenticated session, never from the request body. That single rule is what makes the rest of the tenancy story hold: the QR pairing endpoint, the connection-status endpoint and the outbound chain all derive <code>tenantId</code> from session claims, and the database enforces the rest with row-level security.</p>
+
+<h3>The outbound path, in order</h3>
+<pre><code>draft (AI)  ──▶  broker approves  ──▶  consent check  ──▶  window check  ──▶  provider
+                    │                      │                    │
+              AI_DRAFTED /           PDPL revocation      Meta 24h window
+              BROKER_EDITED →        blocks the send      or approved template
+              APPROVED_LOCAL</code></pre>
+<p>Each step is a gate that can refuse, and refusal is a normal outcome rather than an exception path bolted on afterwards.</p>
+
+<h2>The hard problem: pairing, consent, and not lying about delivery</h2>
+<p>Two things make this system harder than a chat dashboard: getting a WhatsApp line connected safely for a specific agency, and never sending something that should not have been sent.</p>
+
+<h3>Pairing a line to a tenant</h3>
+<p>Connection happens by QR: an authenticated agency owner requests a short-lived QR and pairing code from the provider adapter, scans it, and the system polls genuine connection state rather than assuming success. The constraints that matter are ownership and scope. Only an owner or admin role may manage a QR session, the tenant comes from the session and not the query string, and a broker-owned line is addressed by an optional broker ID within that same tenant. Without those three, one agency could pair a line into another agency's workspace, which is the failure mode that makes multi-tenant messaging products unsafe.</p>
+
+<h3>The consent gate</h3>
+<p>Under Egyptian PDPL (Law 151/2020) a lead can revoke communication consent, and the system treats that as a hard stop at the point of dispatch, not a flag shown in a UI. Before anything is sent, the chain loads the lead with its consent records and refuses with a 422 if any record is revoked. The same gate checks the Meta 24-hour customer-service window: outside the window, a free-form reply is blocked unless it is an approved template of the right category, and an admin approval is carried explicitly rather than assumed.</p>
+
+<h3>Honest delivery state</h3>
+<p>Message status is the place where messaging products quietly mislead their users, so the states are explicit and the interface is forced to tell the truth: a message that is persisted but not yet dispatched displays as <code>PERSISTED_LOCAL (Pending WhatsApp Dispatch)</code>; queued shows as <code>QUEUED</code>; only a Meta webhook confirmation produces <code>DELIVERED</code>. A guard function refuses to render "delivered" for a locally approved message. The provider layer is dual-mode: Meta Cloud API where the agency has a commercial register, and an Evolution/Baileys adapter for brokers who do not, with failover between them.</p>
+
+<h2>The CI repair chain</h2>
+<p>The engineering story that is easiest to check is the pipeline. The repository was red. It now runs a green baseline of <strong>428 API tests across 63 suites</strong>, <strong>46 worker tests</strong> and <strong>29 Playwright end-to-end tests</strong>, rebuilt through four pull requests rather than one large drop. The work was mostly not feature work: it was making the test environment honest - a real PostgreSQL instance for the isolation specs instead of mocks, deterministic fixtures for queue and webhook paths, and removing placeholder commands that had been passing as release gates.</p>
+<p>That last point is in the repo's own rules: a placeholder command must not be treated as a passing release gate. The current pipeline runs type checking, unit tests, live tenant-isolation tests, load tests, Playwright end-to-end tests and the frontend build.</p>
+
+<h2>What is verified, and what is not</h2>
+<div class=box>
+<h3>Verified against running code and a real database</h3>
+<ul>
+<li><span class=ok>Passes</span> - multi-tenant isolation: PostgreSQL RLS with per-session tenant scoping, checked by a two-tenant live spec.</li>
+<li><span class=ok>Passes</span> - tenant authority scoping: agency vs solo separation enforced by guard, with the solo-tenant blocks covered by tests.</li>
+<li><span class=ok>Passes</span> - retrieval supply toggle and the deterministic matcher, including the missing-inventory-fact refusal.</li>
+<li><span class=ok>Passes</span> - scraper five-gate pipeline and IMAP multi-tenant ingestion with idempotency.</li>
+<li><span class=ok>Passes</span> - webhook idempotency: timing-safe signature check, duplicate <code>wamid</code> rejection, burst handling, DLQ routing.</li>
+<li><span class=ok>Passes</span> - PDPL erasure and tenant-isolated export; backup and restore drill.</li>
+<li><span class=ok>Passes</span> - the CI baseline above.</li>
+</ul>
+<h3>Contract or sandbox only</h3>
+<ul>
+<li><span class=warn>Sandbox</span> - billing: EGP tiers, Fawry reference codes, idempotent payment reconciliation and AI credit quotas are implemented and tested, but settlement requires a production merchant account.</li>
+</ul>
+<h3>Not verified, and not claimed</h3>
+<ul>
+<li><span class=bad>External-gated</span> - live WhatsApp provider traffic. The ingestion, signature and dispatch paths are hardened and tested, but running real end-customer traffic needs active provider numbers (360dialog or Meta Business Cloud API).</li>
+<li><span class=bad>Not tested</span> - production load at agency scale, and multi-region operation.</li>
+</ul>
+</div>
+
+<h2>What is next</h2>
+<ul>
+<li>Run a controlled design-partner pilot on one agency with real provider numbers, and publish what breaks.</li>
+<li>Production billing: merchant settlement, failed-payment handling and cancellation, before any paid tier is sold.</li>
+<li>Load-test the outbound chain and the webhook burst path against provider rate limits.</li>
+<li>Keep the capability map current: every claim in it is either backed by a test name or marked external-gated, and that discipline is the point.</li>
+</ul>
+
+<h2>Honest notes</h2>
+<p>BAYT is a controlled beta for design partners, not a launched product. The repository is private and this page describes the system without publishing code. The verified/not-verified split above comes from the repository's own capability map, which classifies each capability as verified live, contract-verified or external-gated, and names the test that backs it. Where the code and the claim disagree, the code wins; that is why the external-gated items are listed rather than glossed.</p>
+</div></body></html>

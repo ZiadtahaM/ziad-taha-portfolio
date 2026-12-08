@@ -156,23 +156,19 @@ function copyEmail() {
 // Contact Form Submission Handler
 function handleFormSubmit(e) {
     e.preventDefault();
-    const btn = document.getElementById('submitBtn');
+    const name = document.getElementById('name').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const scope = document.getElementById('projectType').value;
+    const budget = document.getElementById('budget').value;
+    const message = document.getElementById('message').value.trim();
     const feedback = document.getElementById('formFeedback');
-    
-    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> <span>Sending Message...</span>';
-    btn.disabled = true;
-
-    setTimeout(() => {
-        btn.innerHTML = '<i class="fas fa-check"></i> <span>Message Sent!</span>';
-        btn.style.background = '#10b981';
-        feedback.style.color = '#10b981';
-        feedback.textContent = '🎉 Thank you! Your message has been sent. Ziad will reply shortly.';
-        document.getElementById('contactForm').reset();
-
-        setTimeout(() => {
-            btn.innerHTML = '<i class="fas fa-paper-plane"></i> <span>Send Message Directly</span>';
-            btn.style.background = '';
-            btn.disabled = false;
-        }, 4000);
-    }, 1000);
+    const subject = 'Project enquiry from ' + name + ' - ' + scope;
+    const body = 'Name: ' + name + '\nEmail: ' + email + '\nProject scope: ' + scope +
+        '\nTarget budget: $' + budget.replace('-', ' - $') + '\n\n' + message;
+    const href = 'mailto:ziadtaha.business@gmail.com' +
+        '?subject=' + encodeURIComponent(subject) +
+        '&body=' + encodeURIComponent(body);
+    feedback.style.color = '#f59e0b';
+    feedback.textContent = 'Opening your email app with these details filled in. Nothing has been sent yet - press send there. If no email app opens, write to ziadtaha.business@gmail.com directly.';
+    window.location.href = href;
 }

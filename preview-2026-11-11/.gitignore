@@ -1,5 +1,0 @@
-.wrangler/
-node_modules/
-data/*.sqlite*
-*.bak
-.DS_Store

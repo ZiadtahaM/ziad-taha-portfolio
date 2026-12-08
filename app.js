@@ -160,14 +160,12 @@ function handleFormSubmit(e) {
     const nameEl = document.getElementById('name');
     const emailEl = document.getElementById('email');
     const scopeEl = document.getElementById('projectType');
-    const budgetEl = document.getElementById('budget');
     const messageEl = document.getElementById('message');
     const feedback = document.getElementById('formFeedback');
     const name = nameEl.value.trim();
     const email = emailEl.value.trim();
     const message = messageEl.value.trim();
     const scope = scopeEl.value ? (scopeEl.options[scopeEl.selectedIndex].text || '').trim() : '';
-    const budget = budgetEl.value ? (budgetEl.options[budgetEl.selectedIndex].text || '').trim() : '';
 
     const refuse = function (text, el) {
         feedback.style.color = '#f59e0b';
@@ -177,12 +175,11 @@ function handleFormSubmit(e) {
     if (!name) { refuse('Add your name before sending.', nameEl); return; }
     if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { refuse('Add an email address so I can reply.', emailEl); return; }
     if (!scope) { refuse('Choose a project scope before sending.', scopeEl); return; }
-    if (!budget) { refuse('Choose a budget range before sending.', budgetEl); return; }
     if (!message) { refuse('Add a line or two about the project before sending.', messageEl); return; }
 
     const subject = 'Project enquiry from ' + name + ' - ' + scope;
     const body = 'Name: ' + name + '\nEmail: ' + email + '\nProject scope: ' + scope +
-        '\nTarget budget: ' + budget + '\n\n' + message;
+        '\n\n' + message;
     const href = 'mailto:ziad.taha3456@gmail.com' +
         '?subject=' + encodeURIComponent(subject) +
         '&body=' + encodeURIComponent(body);

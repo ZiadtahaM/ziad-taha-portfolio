@@ -61,6 +61,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const duration = 1500;
             const step = Math.ceil(target / (duration / 30));
             let current = 0;
+            counter.textContent = 0;
 
             const timer = setInterval(() => {
                 current += step;

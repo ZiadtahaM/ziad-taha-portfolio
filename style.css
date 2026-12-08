@@ -792,7 +792,9 @@ body {
 
 .github-cta-center {
     text-align: center;
-    margin-top: 50px;
+    margin-top: 56px;
+    padding-top: 30px;
+    border-top: 1px solid var(--border);
 }
 
 .btn-github-large {

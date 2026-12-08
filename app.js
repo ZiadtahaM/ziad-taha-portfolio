@@ -166,10 +166,10 @@ function handleFormSubmit(e) {
     const subject = 'Project enquiry from ' + name + ' - ' + scope;
     const body = 'Name: ' + name + '\nEmail: ' + email + '\nProject scope: ' + scope +
         '\nTarget budget: $' + budget.replace('-', ' - $') + '\n\n' + message;
-    const href = 'mailto:ziadtaha.business@gmail.com' +
+    const href = 'mailto:ziad.taha3456@gmail.com' +
         '?subject=' + encodeURIComponent(subject) +
         '&body=' + encodeURIComponent(body);
     feedback.style.color = '#f59e0b';
-    feedback.textContent = 'Opening your email app with these details filled in. Nothing has been sent yet - press send there. If no email app opens, write to ziadtaha.business@gmail.com directly.';
+    feedback.textContent = 'Opening your email app with these details filled in. Nothing has been sent yet - press send there. If no email app opens, write to ziad.taha3456@gmail.com directly.';
     window.location.href = href;
 }

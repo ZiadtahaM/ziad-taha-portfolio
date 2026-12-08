@@ -159,13 +159,15 @@ function handleFormSubmit(e) {
     e.preventDefault();
     const name = document.getElementById('name').value.trim();
     const email = document.getElementById('email').value.trim();
-    const scope = document.getElementById('projectType').value;
-    const budget = document.getElementById('budget').value;
+    const scopeSel = document.getElementById('projectType');
+    const budgetSel = document.getElementById('budget');
+    const scope = (scopeSel.options[scopeSel.selectedIndex].text || '').trim();
+    const budget = (budgetSel.options[budgetSel.selectedIndex].text || '').trim();
     const message = document.getElementById('message').value.trim();
     const feedback = document.getElementById('formFeedback');
     const subject = 'Project enquiry from ' + name + ' - ' + scope;
     const body = 'Name: ' + name + '\nEmail: ' + email + '\nProject scope: ' + scope +
-        '\nTarget budget: $' + budget.replace('-', ' - $') + '\n\n' + message;
+        '\nTarget budget: ' + budget + '\n\n' + message;
     const href = 'mailto:ziad.taha3456@gmail.com' +
         '?subject=' + encodeURIComponent(subject) +
         '&body=' + encodeURIComponent(body);

@@ -579,7 +579,7 @@
                 </div>
 
                 <div class="contact-form-panel">
-                    <form id="contactForm" onsubmit="handleFormSubmit(event)">
+                    <form id="contactForm" novalidate onsubmit="handleFormSubmit(event)">
                         <div class="form-row">
                             <div class="form-group">
                                 <label for="name">Your Name</label>
@@ -595,6 +595,7 @@
                             <div class="form-group">
                                 <label for="projectType">Project Scope</label>
                                 <select id="projectType" required>
+                                    <option value="" selected disabled>Choose a project scope</option>
                                     <option value="angular-enterprise">Angular Enterprise SPA</option>
                                     <option value="fullstack-saas">Fullstack SaaS Application</option>
                                     <option value="landing-page">High-Conversion Landing Page</option>
@@ -604,9 +605,10 @@
                             </div>
                             <div class="form-group">
                                 <label for="budget">Target Budget</label>
-                                <select id="budget">
+                                <select id="budget" required>
+                                    <option value="" selected disabled>Choose a budget range</option>
                                     <option value="500-1500">$500 - $1,500</option>
-                                    <option value="1500-3000" selected>$1,500 - $3,000</option>
+                                    <option value="1500-3000">$1,500 - $3,000</option>
                                     <option value="3000-6000">$3,000 - $6,000</option>
                                     <option value="6000+">$6,000+</option>
                                 </select>

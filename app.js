@@ -157,14 +157,29 @@ function copyEmail() {
 // Contact Form Submission Handler
 function handleFormSubmit(e) {
     e.preventDefault();
-    const name = document.getElementById('name').value.trim();
-    const email = document.getElementById('email').value.trim();
-    const scopeSel = document.getElementById('projectType');
-    const budgetSel = document.getElementById('budget');
-    const scope = (scopeSel.options[scopeSel.selectedIndex].text || '').trim();
-    const budget = (budgetSel.options[budgetSel.selectedIndex].text || '').trim();
-    const message = document.getElementById('message').value.trim();
+    const nameEl = document.getElementById('name');
+    const emailEl = document.getElementById('email');
+    const scopeEl = document.getElementById('projectType');
+    const budgetEl = document.getElementById('budget');
+    const messageEl = document.getElementById('message');
     const feedback = document.getElementById('formFeedback');
+    const name = nameEl.value.trim();
+    const email = emailEl.value.trim();
+    const message = messageEl.value.trim();
+    const scope = scopeEl.value ? (scopeEl.options[scopeEl.selectedIndex].text || '').trim() : '';
+    const budget = budgetEl.value ? (budgetEl.options[budgetEl.selectedIndex].text || '').trim() : '';
+
+    const refuse = function (text, el) {
+        feedback.style.color = '#f59e0b';
+        feedback.textContent = text;
+        if (el && el.focus) el.focus();
+    };
+    if (!name) { refuse('Add your name before sending.', nameEl); return; }
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { refuse('Add an email address so I can reply.', emailEl); return; }
+    if (!scope) { refuse('Choose a project scope before sending.', scopeEl); return; }
+    if (!budget) { refuse('Choose a budget range before sending.', budgetEl); return; }
+    if (!message) { refuse('Add a line or two about the project before sending.', messageEl); return; }
+
     const subject = 'Project enquiry from ' + name + ' - ' + scope;
     const body = 'Name: ' + name + '\nEmail: ' + email + '\nProject scope: ' + scope +
         '\nTarget budget: ' + budget + '\n\n' + message;

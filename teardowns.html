@@ -47,6 +47,12 @@
   .demo button{width:100%;background:linear-gradient(135deg,var(--primary),#4f46e5);border:0;color:#fff;font:inherit;font-weight:600;padding:12px;border-radius:10px;cursor:pointer}
   .demo .ok{margin-top:12px;color:var(--green);font-size:.9rem}
   .note{margin-top:14px;font-size:.86rem;color:var(--dim)}
+  .next{margin-top:48px;padding:26px 24px;background:var(--card);border:1px solid var(--border);border-inline-start:3px solid var(--primary);border-radius:14px}
+  .next h2{margin:0 0 10px;font-size:1.15rem}
+  .next p{margin:0 0 18px;color:var(--muted);font-size:.95rem}
+  .next .cta{display:inline-block;background:var(--primary);color:#fff;text-decoration:none;font-weight:600;padding:13px 22px;border-radius:10px;font-size:.95rem}
+  .next .cta:hover{filter:brightness(1.12)}
+  .next .fine{margin:14px 0 0;font-size:.82rem;color:var(--dim)}
   footer{border-top:1px solid var(--border);margin-top:50px;padding:22px 0 44px;color:var(--dim);font-size:.85rem}
 </style>
 </head>
@@ -109,7 +115,7 @@
   <p class="key">641 كيلو لصورة واحدة يعني حوالي 3.3 ثانية على 4G بطيئة (1.6 ميجا/ث) قبل ما الصفحة تبان.</p>
 
   <h2>شاشة حجز شغالة على الموبايل</h2>
-  <p>دي نفس الشاشة الناقصة في الموقع الأول. صفحة واحدة، مفيش سكربت خارجي ولا صورة واحدة جواها، والفورم شغال بضغطة.</p>
+  <p>دي نفس الشاشة الناقصة في الموقع الأول. صفحة واحدة، مفيش سكربت خارجي ولا صورة واحدة جواها، والفورم بيرد بضغطة واحدة.</p>
   <div class="demo">
     <p class="t">احجز كشف</p>
     <input type="text" placeholder="الاسم" aria-label="الاسم">
@@ -119,7 +125,7 @@
     <p class="ok" id="bookOk" hidden>وصل الطلب. هنتصل تأكيد في نفس اليوم.</p>
   </div>
   <p class="note">الفورم للعرض: مش متوصل بأي سيرفر ومش بيبعت حاجة. الشكل والسلوك بس.</p>
-  <p>ونفس الشاشة اتبنت كملف واحد جاهز للنشر، والقياس بتاعها: 3.4 كيلوبايت، طلب واحد، صفر ملفات ناقصة، ومفيش سيرفر مطلوب. الفورم بيبعت الحجز على واتساب العيادة على طول، من غير سيرفر ولا قاعدة بيانات ولا أي سكربت خارجي. القياس ده على سيرفر محلي، والأرقام اللي بتهم هي الحجم وعدد الطلبات وصفر ملفات مكسورة.</p>
+  <p>ونفس الشاشة اتبنت كملف واحد جاهز للنشر، والقياس بتاعها: 3.4 كيلوبايت، طلب واحد، صفر ملفات ناقصة، ومفيش سيرفر مطلوب. القياس ده على سيرفر محلي، والأرقام اللي بتهم هي الحجم وعدد الطلبات وصفر ملفات مكسورة.</p>
 
   <h2>الأمر اللي طلع منه كل رقم</h2>
   <p>شغّله على أي رابط، وهيرجع كود الحالة وحجم الصفحة ووقت الرد:</p>
@@ -127,6 +133,13 @@
   -w "%{http_code}  %{size_download}  %{time_starttransfer}\n" \
   https://example.com/</pre>
   <p>ولو عايز الملفات كلها: نفس الأمر على كل src وhref في الصفحة، واحسب اللي رجع 200.</p>
+
+  <section class="next">
+    <h2>الخطوة اللي بعد التقرير</h2>
+    <p>الدليل اللي بنيت منه التقرير ده: 15 نقطة تفحص بيها موقعك، 8 من الموبايل و7 من الكمبيوتر، من غير أي أداة مدفوعة. تمشي عليها لوحدك في نص ساعة وتعرف بالظبط إيه اللي محتاج يتصلح.</p>
+    <a class="cta" href="./15-checks.html">افتح الدليل: 15 نقطة</a>
+    <p class="fine">صفحة عادية على نفس الموقع، بتفتح على طول من غير تسجيل. ولو عايز رأي في موقعك، فيها طريقة تبعته.</p>
+  </section>
 
   <footer>
     اتقاست 10 ديسمبر 2026، 12:47 صباحًا بتوقيت القاهرة. مفيش اسم عميل منشور من غير إذنه. الأرقام بتتغير مع كل نشر، فلو رقم مش مطابق عندك يبقى الموقع اتصلح بعد القياس.

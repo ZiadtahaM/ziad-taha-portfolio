@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Case Studies | Ziad Taha, Full Stack JavaScript Developer</title>
-<meta name="description" content="Five real projects with real numbers: a NestJS attendance API with a circuit breaker and a write-ahead log, an Angular 17 SSR storefront, a cold-outbound experiment with every number kept, a ZATCA e-invoicing bridge verified against the sandbox, and a WhatsApp revenue-quality beta for real-estate agencies.">
+<meta name="description" content="Five projects with real numbers, plus a measured teardown of three live Egyptian sites: a NestJS attendance API with a circuit breaker and a write-ahead log, an Angular 17 SSR storefront, a cold-outbound experiment with every number kept, a ZATCA e-invoicing bridge verified against the sandbox, and a WhatsApp revenue-quality beta for real-estate agencies.">
 <link rel="stylesheet" href="style.css">
 <style>.honest-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:24px}.honest-card{padding:28px;border:1px solid #d7dce3;border-radius:16px}.honest-card h3{font-size:22px;margin:0 0 16px}.honest-card p{line-height:1.8;margin:12px 0}.honest-card a{color:#8ed2f7;display:inline-block;margin-top:14px;text-decoration:underline}.honest-note{padding:20px;border-left:3px solid #27636a;line-height:1.8}.honest-list{padding-left:20px;line-height:2}.honest-footer{padding:36px 24px;text-align:center;font-size:14px}.nav-wrapper{padding:16px 24px;gap:24px}.honest-nav{display:flex;flex-wrap:wrap;gap:24px;align-items:center}.honest-nav a{padding:12px 0;color:#c2d3e6}.honest-small{font-size:14px;line-height:1.8;color:#aab6c6}@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}.site-header{position:static;top:auto;width:100%;padding:16px 20px}.nav-wrapper{width:100%;max-width:1120px;margin:auto;display:flex;flex-wrap:wrap;justify-content:space-between;padding:14px 20px}.nav-brand{flex-shrink:0}.honest-nav{gap:18px}.honest-nav a{font-size:14px;text-decoration:none}.hero-section{min-height:0;padding:56px 0 72px}.section-block{padding:64px 0}.section-subtext{margin-bottom:24px}@media(max-width:600px){.nav-wrapper{display:block}.honest-nav{position:static;transform:none;top:auto;left:auto;margin-top:12px;gap:22px}.site-header .nav-wrapper{height:auto;min-height:82px}.honest-nav a{padding:0}.hero-section{padding:28px 0 48px}.hero-title{font-size:34px}.section-block{padding:48px 0}}</style>
 </head>
@@ -52,6 +52,12 @@
 <p style="line-height:1.8;max-width:760px">Two decisions matter more than the feature list. Outbound status is explicit: ACCEPTED means BAYT persisted the message and handed it to the provider, not that WhatsApp delivered it, and provider adapters have to move the record through SENT_TO_PROVIDER, DELIVERED, READ or FAILED. And the application refuses to boot on dummy secrets: production needs a unique JWT secret of at least 32 characters, real webhook secrets, a rate-limit backend, durable PostgreSQL and observable queue processing.</p>
 <p class="honest-note">Limits, stated plainly: this is a design-partner beta, not a finished product. The repository's own boundary note says subscription billing and entitlements are not deployed, so it should be sold only as a controlled beta with its limitations on the table. The full flow has not run on a client's live traffic, and it is not a replacement for the WhatsApp Business Platform or a full CRM.</p>
 
+</div></section>
+
+<section class="section-block"><div class="content-container">
+<h2 class="section-heading">6. Three Egyptian sites, measured with the numbers</h2>
+<p class="section-subtext">Page weight, request count, and the files that return 404. Measured, not estimated.</p>
+<p style="line-height:1.8;max-width:760px">Three live Egyptian sites opened on a phone and measured file by file, with the command behind every number printed at the end of the page. No client is named without permission. The write-up is in Arabic: <a href="teardowns.html">three sites, measured</a>.</p>
 </div></section>
 
 <section class="section-block"><div class="content-container">

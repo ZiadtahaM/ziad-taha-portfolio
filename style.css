@@ -238,6 +238,8 @@ body {
 }
 
 .btn-nav-cta {
+    white-space: nowrap;
+    flex-shrink: 0;
     background: var(--primary);
     color: white;
     text-decoration: none;
@@ -1173,4 +1175,15 @@ html { overflow-x: hidden; }
   .contact-form-panel input, .contact-form-panel textarea, .contact-form-panel select,
   .contact-form-panel .form-group, .contact-form-panel form { width: 100%; max-width: 100%; min-width: 0; }
   .contact-info-panel *, .contact-form-panel * { min-width: 0; }
+}
+
+
+@media (max-width: 480px) {
+    .btn-nav-cta {
+        padding: 8px 12px;
+        font-size: 12px;
+    }
+    .btn-nav-cta i {
+        display: none;
+    }
 }

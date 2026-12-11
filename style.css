@@ -1187,3 +1187,10 @@ html { overflow-x: hidden; }
         display: none;
     }
 }
+
+
+@media (max-width: 389px) {
+    .brand-text {
+        display: none;
+    }
+}

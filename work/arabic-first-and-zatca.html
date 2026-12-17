@@ -1,0 +1,93 @@
+<!doctype html><html lang="en"><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Arabic first, then invoices - Ziad Taha</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"><style>
+:root{--ink:#1c1a17;--cream:#f7f1ea;--mute:#6f665c;--line:#e3d8c9;--acc:#b4532a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:Inter,system-ui,sans-serif;line-height:1.62;-webkit-font-smoothing:antialiased}
+a{color:var(--acc)}
+nav{position:sticky;top:0;z-index:9;display:flex;gap:20px;align-items:center;padding:14px 22px;background:rgba(247,241,234,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);overflow-x:auto;white-space:nowrap}
+nav b{font-family:Fraunces,Georgia,serif;font-size:1.05rem;margin-right:auto;letter-spacing:-.01em}
+nav a{text-decoration:none;font-size:.9rem;color:var(--mute)}
+nav a:hover{color:var(--acc)}
+nav a.on{color:var(--ink);font-weight:600}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+.crumb{font-size:13px;color:var(--mute);padding:26px 0 0;letter-spacing:.02em}
+.crumb a{color:var(--mute);text-decoration:none}
+.crumb a:hover{color:var(--acc)}
+h1{font-family:Fraunces,Georgia,serif;font-size:clamp(2.2rem,6vw,4rem);line-height:1.02;margin:18px 0 14px;letter-spacing:-.022em;font-weight:700}
+.sub{font-size:1.15rem;color:var(--mute);max-width:780px;margin:0 0 20px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 30px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 13px;font-size:13.5px;color:#4a443c}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) 318px;gap:46px;align-items:start;padding-bottom:40px}
+.hero{width:100%;border-radius:18px;display:block;box-shadow:0 24px 60px rgba(0,0,0,.16);margin:0 0 30px}
+.lead{font-size:1.16rem;line-height:1.62;color:#2e2a25;margin:0 0 6px}
+h2{font-family:Fraunces,Georgia,serif;font-size:1.55rem;margin:40px 0 12px;font-weight:700;letter-spacing:-.012em}
+article p{margin:0 0 14px;font-size:1.03rem;color:#2e2a25}
+article ul{margin:0 0 16px;padding-left:20px}
+article li{margin:0 0 10px;font-size:1.02rem;color:#2e2a25}
+figure{margin:28px 0 0}
+figure img{width:100%;border-radius:12px;border:1px solid var(--line);display:block}
+figcaption{font-size:13px;color:var(--mute);margin-top:9px}
+figure.mobile{max-width:330px}
+.note{background:#fff;border:1px solid var(--line);border-left:3px solid var(--acc);border-radius:10px;padding:18px 20px;margin:14px 0 0;color:#3f3a33;font-size:15px;line-height:1.6}
+.card{position:sticky;top:82px;border:1px solid var(--line);background:#fff;border-radius:16px;padding:22px 22px 24px}
+.card h3{font-family:Fraunces,Georgia,serif;font-size:1.1rem;margin:0 0 4px;font-weight:700}
+.card .who{font-size:13px;color:var(--mute);margin:0 0 6px}
+.card dt{font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:#8a7f70;margin:16px 0 4px}
+.card dd{margin:0;font-size:14.5px;color:#2e2a25}
+.card .stack span{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:12.5px;margin:0 5px 6px 0;color:#4a443c}
+.card .links a{display:block;margin:12px 0 0;font-weight:600;text-decoration:none;border-bottom:1px solid #ecdcc8;padding-bottom:2px;font-size:14.5px}
+.card .links a:hover{color:var(--ink)}
+.pager{display:flex;justify-content:space-between;gap:24px;border-top:1px solid var(--line);padding:26px 0 80px;font-size:15px}
+.pager a{text-decoration:none;color:var(--ink);font-weight:600}
+.pager span{color:var(--mute);font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;display:block;margin-bottom:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:38px 30px;padding:26px 0 80px}
+.item{text-decoration:none;color:inherit;display:block}
+.cover{border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 16px 40px rgba(0,0,0,.07);background:#100e0b}
+.cover img{width:100%;display:block;transition:transform .45s ease}
+.item:hover .cover img{transform:scale(1.025)}
+.meta{display:flex;justify-content:space-between;align-items:baseline;margin:15px 0 0}
+.badge{font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--acc);font-weight:700}
+.year{font-size:12px;color:#9a8f80}
+.item h2{font-size:1.32rem;margin:7px 0 6px}
+.item p{color:var(--mute);font-size:14.5px;margin:0 0 12px;line-height:1.5}
+.item .chips{margin:0}
+.item .chip{font-size:12.5px;padding:3px 11px;background:transparent}
+.lede{max-width:760px;color:var(--mute);font-size:1.1rem;margin:0 0 6px}
+@media(max-width:900px){.cols{grid-template-columns:1fr;gap:30px}.card{position:static;order:2}.grid{grid-template-columns:1fr;gap:34px}}
+</style>
+<meta name="description" content="An Arabic-first RTL storefront and a ZATCA Phase 2 e-invoicing bridge: what was built, the sandbox results, and the one-byte canonicalisation bug behind them.">
+<link rel="canonical" href="https://ziadtaham.github.io/ziad-taha-portfolio/work/arabic-first-and-zatca.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Ziad Taha">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://ziadtaham.github.io/ziad-taha-portfolio/work/arabic-first-and-zatca.html">
+<meta property="og:title" content="Arabic first, then invoices - Ziad Taha">
+<meta property="og:description" content="An Arabic-first RTL storefront and a ZATCA Phase 2 e-invoicing bridge: what was built, the sandbox results, and the one-byte canonicalisation bug behind them.">
+<meta property="og:image" content="https://ziadtaham.github.io/ziad-taha-portfolio/assets/og/work-akasiagum.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Arabic first, then invoices - Ziad Taha">
+<meta name="twitter:description" content="An Arabic-first RTL storefront and a ZATCA Phase 2 e-invoicing bridge: what was built, the sandbox results, and the one-byte canonicalisation bug behind them.">
+<meta name="twitter:image" content="https://ziadtaham.github.io/ziad-taha-portfolio/assets/og/work-akasiagum.png">
+</head><body><nav><b>Ziad Taha</b><a href="../work.html">Work</a><a href="../projects.html">Projects</a><a href="../case-studies.html" class=on>Case studies</a><a href="../demos.html">Demos</a><a href="../services.html">Services</a><a href="mailto:ziad.taha3456@gmail.com">Contact</a></nav><div class=wrap><p class=crumb><a href="../case-studies.html">Case studies</a> &nbsp;/&nbsp; Arabic first, then invoices</p><h1>Arabic first, then invoices</h1><p class=sub>RTL handled as architecture rather than translation, and an e-invoicing bridge whose signature has to survive a tax authority&rsquo;s canonicaliser.</p><div class=chips><span class=chip>Angular 20</span><span class=chip>RTL-first</span><span class=chip>Server-side generated</span><span class=chip>Node and TypeScript</span><span class=chip>PostgreSQL</span></div><div class=cols><article><p class=lead>Two problems that meet at the checkout: an audience that reads Arabic first, and a tax authority that will not accept an invoice unless it is signed, chained to the one before it, and cleared.</p>
+<h2>The problem</h2>
+<p>A storefront for a Saudi brand cannot be an English site with an Arabic translation bolted on. Direction changes where a badge sits, how a filter row wraps, how a price and a unit sit next to each other, and how a table of nutrients reads. Separately, a merchant selling business-to-business has to issue invoices that satisfy ZATCA Phase 2: a cryptographic stamp, an unbroken hash chain, a QR code carrying nine specific tags, and a submission to the tax authority that must be cleared or reported.</p>
+<h2>What I did, part one: the storefront</h2>
+<ul>
+<li>Handled direction at the design-token and component level rather than with a page-level attribute, so the English switch does not produce a mirrored mess.</li>
+<li>Server-side generated the home, shop and pre-launch pages and hydrated them, so the catalogue and its prices exist in the HTML. Product pages are rendered in the browser; that is a limit, not a claim.</li>
+<li>Drove the catalogue, the filters and the product pages from one data source, so a price and an availability state are not written twice.</li>
+<li>Built the pre-launch reservation flow on the same data the rest of the site reads, and a cookie step that lets a visitor accept everything or only what is required.</li>
+</ul>
+<h2>What I did, part two: the invoice bridge</h2>
+<ul>
+<li>Builds a UBL 2.1 invoice from a Salla order and signs it with a single-pass XAdES-BES signature.</li>
+<li>Keeps a monotonic invoice counter and an unbroken previous-invoice-hash chain per device in PostgreSQL, advanced inside a row lock, because two invoices reading the same predecessor break the chain in a way that is expensive to repair after submission.</li>
+<li>Encodes the nine-tag TLV QR code, then submits the document: clearance for standard B2B, reporting for simplified B2C, with retry classification and a dead-letter queue for anything that still fails.</li>
+</ul>
+<h2>The hard part</h2>
+<p>The signature has to cover a <code>SignedProperties</code> element that is digested separately from the rest of the document. My signer hashed its own template; the gateway canonicalises the element as it appears in the submitted document and hashes that. The two agreed on every byte except one: the canonical form writes an empty element as <code>&lt;ds:DigestMethod&gt;&lt;/ds:DigestMethod&gt;</code> where the template emitted a self-closing tag. Worse, an early experiment appeared to blame the invoice body, because the gateway checks the QR code against the invoice hash before it checks the signature, so the error changed without anything being fixed. Three submissions isolated it: the unchanged document returned 400, the same document with only that one digest replaced returned 200 REPORTED, and the digest computed over a namespace-free form returned 400 again.</p>
+<h2>What changed</h2>
+<p>The storefront is live on the client&rsquo;s own domain. The bridge passes the ZATCA developer sandbox: the compliance certificate is issued, all six compliance documents are accepted, a production certificate is issued for the test VAT, standard B2B invoices clear with 202 CLEARED, and simplified B2C invoices are now reported with 200 REPORTED, on a run recorded with its request ids.</p>
+<div class=note><b>Limits, stated plainly.</b> The bridge has never been tested against production Fatoora or with a real taxpayer&rsquo;s credentials, and nothing here is a certification claim. Server-side generation covers three routes of the storefront, not the whole site.</div></article><aside class=card><h3>Case study</h3><p class=who>Ziad Taha &middot; 2026</p><dl><dt>Stack</dt><dd class=stack><span>Angular 20</span><span>RTL-first</span><span>Server-side generated</span><span>Node and TypeScript</span><span>PostgreSQL</span></dd></dl><div class=links><a href="akasiagum.html">The storefront case study</a><a href="../projects/zatca-salla-bridge.html">The bridge, in detail</a><a href="https://github.com/ZiadtahaM/zatca-salla-bridge" target=_blank rel=noopener>Bridge source</a></div></aside></div><div class=pager><a href="open-source-record.html"><span>Previous</span>44 merges in repositories I do not own</a><a href="akasiagum-client.html" style="text-align:right"><span>Next</span>akasiagum.com: the client store</a></div></div></body></html>

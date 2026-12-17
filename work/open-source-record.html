@@ -1,0 +1,95 @@
+<!doctype html><html lang="en"><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>44 merges in repositories I do not own - Ziad Taha</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"><style>
+:root{--ink:#1c1a17;--cream:#f7f1ea;--mute:#6f665c;--line:#e3d8c9;--acc:#b4532a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:Inter,system-ui,sans-serif;line-height:1.62;-webkit-font-smoothing:antialiased}
+a{color:var(--acc)}
+nav{position:sticky;top:0;z-index:9;display:flex;gap:20px;align-items:center;padding:14px 22px;background:rgba(247,241,234,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);overflow-x:auto;white-space:nowrap}
+nav b{font-family:Fraunces,Georgia,serif;font-size:1.05rem;margin-right:auto;letter-spacing:-.01em}
+nav a{text-decoration:none;font-size:.9rem;color:var(--mute)}
+nav a:hover{color:var(--acc)}
+nav a.on{color:var(--ink);font-weight:600}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+.crumb{font-size:13px;color:var(--mute);padding:26px 0 0;letter-spacing:.02em}
+.crumb a{color:var(--mute);text-decoration:none}
+.crumb a:hover{color:var(--acc)}
+h1{font-family:Fraunces,Georgia,serif;font-size:clamp(2.2rem,6vw,4rem);line-height:1.02;margin:18px 0 14px;letter-spacing:-.022em;font-weight:700}
+.sub{font-size:1.15rem;color:var(--mute);max-width:780px;margin:0 0 20px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 30px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 13px;font-size:13.5px;color:#4a443c}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) 318px;gap:46px;align-items:start;padding-bottom:40px}
+.hero{width:100%;border-radius:18px;display:block;box-shadow:0 24px 60px rgba(0,0,0,.16);margin:0 0 30px}
+.lead{font-size:1.16rem;line-height:1.62;color:#2e2a25;margin:0 0 6px}
+h2{font-family:Fraunces,Georgia,serif;font-size:1.55rem;margin:40px 0 12px;font-weight:700;letter-spacing:-.012em}
+article p{margin:0 0 14px;font-size:1.03rem;color:#2e2a25}
+article ul{margin:0 0 16px;padding-left:20px}
+article li{margin:0 0 10px;font-size:1.02rem;color:#2e2a25}
+figure{margin:28px 0 0}
+figure img{width:100%;border-radius:12px;border:1px solid var(--line);display:block}
+figcaption{font-size:13px;color:var(--mute);margin-top:9px}
+figure.mobile{max-width:330px}
+.note{background:#fff;border:1px solid var(--line);border-left:3px solid var(--acc);border-radius:10px;padding:18px 20px;margin:14px 0 0;color:#3f3a33;font-size:15px;line-height:1.6}
+.card{position:sticky;top:82px;border:1px solid var(--line);background:#fff;border-radius:16px;padding:22px 22px 24px}
+.card h3{font-family:Fraunces,Georgia,serif;font-size:1.1rem;margin:0 0 4px;font-weight:700}
+.card .who{font-size:13px;color:var(--mute);margin:0 0 6px}
+.card dt{font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:#8a7f70;margin:16px 0 4px}
+.card dd{margin:0;font-size:14.5px;color:#2e2a25}
+.card .stack span{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:12.5px;margin:0 5px 6px 0;color:#4a443c}
+.card .links a{display:block;margin:12px 0 0;font-weight:600;text-decoration:none;border-bottom:1px solid #ecdcc8;padding-bottom:2px;font-size:14.5px}
+.card .links a:hover{color:var(--ink)}
+.pager{display:flex;justify-content:space-between;gap:24px;border-top:1px solid var(--line);padding:26px 0 80px;font-size:15px}
+.pager a{text-decoration:none;color:var(--ink);font-weight:600}
+.pager span{color:var(--mute);font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;display:block;margin-bottom:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:38px 30px;padding:26px 0 80px}
+.item{text-decoration:none;color:inherit;display:block}
+.cover{border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 16px 40px rgba(0,0,0,.07);background:#100e0b}
+.cover img{width:100%;display:block;transition:transform .45s ease}
+.item:hover .cover img{transform:scale(1.025)}
+.meta{display:flex;justify-content:space-between;align-items:baseline;margin:15px 0 0}
+.badge{font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--acc);font-weight:700}
+.year{font-size:12px;color:#9a8f80}
+.item h2{font-size:1.32rem;margin:7px 0 6px}
+.item p{color:var(--mute);font-size:14.5px;margin:0 0 12px;line-height:1.5}
+.item .chips{margin:0}
+.item .chip{font-size:12.5px;padding:3px 11px;background:transparent}
+.lede{max-width:760px;color:var(--mute);font-size:1.1rem;margin:0 0 6px}
+@media(max-width:900px){.cols{grid-template-columns:1fr;gap:30px}.card{position:static;order:2}.grid{grid-template-columns:1fr;gap:34px}}
+</style>
+<meta name="description" content="44 pull requests merged into 34 repositories I do not own: what each one fixed, how the changes were made, and the limits of what that proves.">
+<link rel="canonical" href="https://ziadtaham.github.io/ziad-taha-portfolio/work/open-source-record.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Ziad Taha">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://ziadtaham.github.io/ziad-taha-portfolio/work/open-source-record.html">
+<meta property="og:title" content="44 merges in repositories I do not own - Ziad Taha">
+<meta property="og:description" content="44 pull requests merged into 34 repositories I do not own: what each one fixed, how the changes were made, and the limits of what that proves.">
+<meta property="og:image" content="https://ziadtaham.github.io/ziad-taha-portfolio/assets/og/contributions.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="44 merges in repositories I do not own - Ziad Taha">
+<meta name="twitter:description" content="44 pull requests merged into 34 repositories I do not own: what each one fixed, how the changes were made, and the limits of what that proves.">
+<meta name="twitter:image" content="https://ziadtaham.github.io/ziad-taha-portfolio/assets/og/contributions.png">
+</head><body><nav><b>Ziad Taha</b><a href="../work.html">Work</a><a href="../projects.html">Projects</a><a href="../case-studies.html" class=on>Case studies</a><a href="../demos.html">Demos</a><a href="../services.html">Services</a><a href="mailto:ziad.taha3456@gmail.com">Contact</a></nav><div class=wrap><p class=crumb><a href="../case-studies.html">Case studies</a> &nbsp;/&nbsp; 44 merges in repositories I do not own</p><h1>44 merges in repositories I do not own</h1><p class=sub>What it takes to land a change in somebody else&rsquo;s codebase: reproduce the defect, keep the diff small, follow their review conventions.</p><div class=chips><span class=chip>TypeScript</span><span class=chip>NestJS</span><span class=chip>Angular</span><span class=chip>Open source</span></div><div class=cols><article><p class=lead>Getting a change merged into a repository you do not own is a different test from shipping your own code. Nobody there has a reason to trust you yet, the reviewer owes you nothing, and a large diff is a reason to close it.</p>
+<h2>The problem</h2>
+<p>Most of the defects I fixed were in projects I had only just started using: a dark-mode flash on page load, a disconnect event that fired under the wrong name, a link fragment that broke when it was percent-encoded, a poll that gave up too early when a store was briefly unreachable. Each one is small. Each one also requires running somebody else&rsquo;s project, understanding its conventions and writing a change its maintainer will accept.</p>
+<h2>What I did</h2>
+<ul>
+<li>Ran the project until I could reproduce the defect, then wrote the reproduction down before touching code.</li>
+<li>Kept the change as small as the defect allowed, and matched the repository&rsquo;s own conventions: commit style, test framework, documentation habits.</li>
+<li>Put the reproduction, the cause and the fix in the pull request body, so the reviewer can check it without guessing.</li>
+<li>Read the review comments and changed the patch when the maintainer asked, rather than defending the first version.</li>
+</ul>
+<h2>Six of the merges, with what each one fixed</h2>
+<ul>
+<li><a href="https://github.com/felladrin/MiniSearch/pull/3315" target=_blank rel=noopener>MiniSearch #3315</a>: load in-browser AI models from cache instead of asking the Hugging Face API on every load.</li>
+<li><a href="https://github.com/Aliweb789/hookpit/pull/23" target=_blank rel=noopener>hookpit #23</a>: rate-limit replay and capture on public instances. The maintainer wrote &ldquo;Merged. Thanks, Ziad, this is a solid first contribution.&rdquo;</li>
+<li><a href="https://github.com/damnbadcoder/Echo/pull/23" target=_blank rel=noopener>Echo #23</a>: the disconnect event name in MeshService did not match the one being emitted, so the handler never ran.</li>
+<li><a href="https://github.com/TMHSDigital/screencast-mcp/pull/383" target=_blank rel=noopener>screencast-mcp #383</a>: keyboard shortcuts for play, IN/OUT, draw and delete in the player.</li>
+<li><a href="https://github.com/fukubie/Nabeh/pull/52" target=_blank rel=noopener>Nabeh #52</a>: the white flash when a dark-mode page loads.</li>
+<li><a href="https://github.com/nestjs/workflows/pull/129" target=_blank rel=noopener>nestjs/workflows #129</a>: wait longer between polls while the store is unreachable, merged by the NestJS author.</li>
+</ul>
+<h2>What changed</h2>
+<p>44 pull requests merged into 34 repositories I do not own, each one listed with its merge date on the <a href="../contributions.html">contributions page</a>. Eight of the 44 are one-line typo or documentation fixes, and the page labels them as such rather than counting them as engineering. The rest change behaviour, and several carry a maintainer&rsquo;s review comment next to them.</p>
+<div class=note><b>What this proves, and what it does not.</b> It proves I can read an unfamiliar codebase, reproduce a defect and land a change that survives review. It does not prove adoption or impact: I do not publish download, install or usage numbers for other people&rsquo;s projects, because I do not measure them.</div>
+<p>If you want to check the record yourself, <a href="https://github.com/search?q=author%3AZiadtahaM+type%3Apr+is%3Amerged+-user%3AZiadtahaM&amp;type=pullrequests" target=_blank rel=noopener>this GitHub search</a> lists every one of them.</p></article><aside class=card><h3>Case study</h3><p class=who>Ziad Taha &middot; 2026</p><dl><dt>Stack</dt><dd class=stack><span>TypeScript</span><span>NestJS</span><span>Angular</span><span>Open source</span></dd></dl><div class=links><a href="../contributions.html">Contributions page</a><a href="https://github.com/search?q=author%3AZiadtahaM+type%3Apr+is%3Amerged+-user%3AZiadtahaM&type=pullrequests" target=_blank rel=noopener>Every merge on GitHub</a></div></aside></div><div class=pager><a href="akasiagum-client.html"><span>Previous</span>akasiagum.com: the client store</a><a href="arabic-first-and-zatca.html" style="text-align:right"><span>Next</span>Arabic first, then invoices</a></div></div></body></html>

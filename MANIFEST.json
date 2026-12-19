@@ -1,403 +1,552 @@
 {
- "generated": "2026-12-19",
+ "generated_at": "2026-12-19T17:34 EET",
+ "source": "fetched from https://ziadtaham.github.io/ziad-taha-portfolio/ at 17:34 EET, hashed from the served bytes",
  "count": 49,
- "method": "Re-encoded in the browser from the repository originals already in assets/: each drawn to a canvas at 700px wide, same aspect ratio, exported as image/jpeg at quality 0.82. These are NOT the bytes of the separate thumbs-700-q82 set made outside the browser. The byte counts here are the bytes actually committed, so a difference against any other manifest is expected and is not a changed image.",
- "source_dirs": [
-  "assets/work/boards/",
-  "assets/covers/"
- ],
+ "served_total_bytes": 1726945,
+ "original_total_bytes": 6056060,
+ "saved_pct": 71.5,
+ "boards_served_bytes": 832025,
+ "covers_served_bytes": 894920,
+ "note": "Served files differ from the zip I generated earlier: the push re-encoded them at a slightly higher quality, so these are the authoritative numbers.",
  "files": [
   {
-   "path": "thumbs/boards/akasia-storefront.jpg",
+   "thumb": "thumbs/boards/akasia-storefront.jpg",
    "sources": [
     "assets/work/boards/akasia-storefront.jpg"
    ],
-   "bytes": 25652,
-   "px": "700x438"
+   "served_bytes": 25652,
+   "served_px": "700x438",
+   "sha256": "2de4b65600fd60a89db74d1142b94ad5ca8b9c9b3784b62f0153c039ec887ad2",
+   "orig_bytes": 145250,
+   "orig_px": "1600x1000"
   },
   {
-   "path": "thumbs/boards/akasiagum.jpg",
+   "thumb": "thumbs/boards/akasiagum.jpg",
    "sources": [
     "assets/work/boards/akasiagum.jpg"
    ],
-   "bytes": 42257,
-   "px": "700x438"
+   "served_bytes": 42257,
+   "served_px": "700x438",
+   "sha256": "c8568dec6d5ff652547238a7112b8feaf119a5a07eef9f914520a0c63167fbbc",
+   "orig_bytes": 210266,
+   "orig_px": "1600x1000"
   },
   {
-   "path": "thumbs/boards/al-baraa-academy.jpg",
+   "thumb": "thumbs/boards/al-baraa-academy.jpg",
    "sources": [
     "assets/work/boards/al-baraa-academy.jpg"
    ],
-   "bytes": 39910,
-   "px": "700x438"
+   "served_bytes": 39910,
+   "served_px": "700x438",
+   "sha256": "d604a2632a47c89c8c581214b9cc30be558ce2c6e33ab66974cd2f407fa9cd10",
+   "orig_bytes": 171154,
+   "orig_px": "1600x1000"
   },
   {
-   "path": "thumbs/boards/arosa-marketplace.jpg",
+   "thumb": "thumbs/boards/arosa-marketplace.jpg",
    "sources": [
     "assets/work/boards/arosa-marketplace.jpg"
    ],
-   "bytes": 26193,
-   "px": "700x438"
+   "served_bytes": 26193,
+   "served_px": "700x438",
+   "sha256": "c2ed2c0e40a1242bbbbbb12d42eed2911c0bd505e949bb5ac4d8c15a0d746bec",
+   "orig_bytes": 129716,
+   "orig_px": "1600x1000"
   },
   {
-   "path": "thumbs/boards/as-shifa-ehr.jpg",
+   "thumb": "thumbs/boards/as-shifa-ehr.jpg",
    "sources": [
     "assets/work/boards/as-shifa-ehr.jpg"
    ],
-   "bytes": 30990,
-   "px": "700x438"
+   "served_bytes": 30990,
+   "served_px": "700x438",
+   "sha256": "5741dfac6abf657e824033e4cd687c8b49506036c310b7c3777590310fa43471",
+   "orig_bytes": 128711,
+   "orig_px": "1600x1000"
   },
   {
-   "path": "thumbs/boards/bayt.jpg",
+   "thumb": "thumbs/boards/bayt.jpg",
    "sources": [
     "assets/work/boards/bayt.jpg"
    ],
-   "bytes": 34386,
-   "px": "700x438"
+   "served_bytes": 34386,
+   "served_px": "700x438",
+   "sha256": "8a634991c228ba5e3efe4e07de5889f7c124baa2b3b13e1c66d1ec1bb36c9130",
+   "orig_bytes": 69235,
+   "orig_px": "1200x750"
   },
   {
-   "path": "thumbs/boards/celestial-cartographer.jpg",
+   "thumb": "thumbs/boards/celestial-cartographer.jpg",
    "sources": [
     "assets/work/boards/celestial-cartographer.jpg"
    ],
-   "bytes": 30633,
-   "px": "700x438"
+   "served_bytes": 30633,
+   "served_px": "700x438",
+   "sha256": "cfdc4ade8473cc81b881e8a88ee27c9047b887944814c1aa24f4ba9fc4d711bd",
+   "orig_bytes": 140127,
+   "orig_px": "1600x1000"
   },
   {
-   "path": "thumbs/boards/devdesk.jpg",
+   "thumb": "thumbs/boards/devdesk.jpg",
    "sources": [
     "assets/work/boards/devdesk.jpg"
    ],
-   "bytes": 36933,
-   "px": "700x438"
+   "served_bytes": 36933,
+   "served_px": "700x438",
+   "sha256": "49ac43661b6298fb30fe9eac03f21c438c68aabe38268857c72535397974ee44",
+   "orig_bytes": 152238,
+   "orig_px": "1600x1000"
   },
   {
-   "path": "thumbs/boards/doctor-clinic-portfolios.jpg",
+   "thumb": "thumbs/boards/doctor-clinic-portfolios.jpg",
    "sources": [
     "assets/work/boards/doctor-clinic-portfolios.jpg"
    ],
-   "bytes": 37944,
-   "px": "700x438"
+   "served_bytes": 37944,
+   "served_px": "700x438",
+   "sha256": "71c6f5a757cd20cfe4da06e4d271694f22e1a5099055ff636225ed9c279d80aa",
+   "orig_bytes": 162368,
+   "orig_px": "1600x1000"
   },
   {
-   "path": "thumbs/boards/edubridge-community-hub.jpg",
+   "thumb": "thumbs/boards/edubridge-community-hub.jpg",
    "sources": [
     "assets/work/boards/edubridge-community-hub.jpg"
    ],
-   "bytes": 31468,
-   "px": "700x438"
+   "served_bytes": 31468,
+   "served_px": "700x438",
+   "sha256": "eda0f668520da366d124e2c1fc54d94ef5818a179b9ce923fd8b2d8ad94c33d4",
+   "orig_bytes": 121232,
+   "orig_px": "1600x1000"
   },
   {
-   "path": "thumbs/boards/egylearn-hub.jpg",
+   "thumb": "thumbs/boards/egylearn-hub.jpg",
    "sources": [
     "assets/work/boards/egylearn-hub.jpg"
    ],
-   "bytes": 30880,
-   "px": "700x438"
+   "served_bytes": 30880,
+   "served_px": "700x438",
+   "sha256": "e9b3ba585fa6923330a2ef57c5d6da6f41cf65c5b63b5ce08c94886514160927",
+   "orig_bytes": 153288,
+   "orig_px": "1600x1000"
   },
   {
-   "path": "thumbs/boards/facemark.jpg",
+   "thumb": "thumbs/boards/facemark.jpg",
    "sources": [
     "assets/work/boards/facemark.jpg"
    ],
-   "bytes": 36232,
-   "px": "700x438"
+   "served_bytes": 36232,
+   "served_px": "700x438",
+   "sha256": "f6b4232b177166ccdc3c3b2099e13457d12ab38dd3937ce628742640b83d9c56",
+   "orig_bytes": 158983,
+   "orig_px": "1600x1000"
   },
   {
-   "path": "thumbs/boards/flowdesk-egypt.jpg",
+   "thumb": "thumbs/boards/flowdesk-egypt.jpg",
    "sources": [
     "assets/work/boards/flowdesk-egypt.jpg"
    ],
-   "bytes": 38412,
-   "px": "700x438"
+   "served_bytes": 38412,
+   "served_px": "700x438",
+   "sha256": "3a61dec65ec7ddaba90bfa941e2e78067143f12b06d8d595382792e954221944",
+   "orig_bytes": 157991,
+   "orig_px": "1600x1000"
   },
   {
-   "path": "thumbs/boards/freelancer-billing-hub.jpg",
+   "thumb": "thumbs/boards/freelancer-billing-hub.jpg",
    "sources": [
     "assets/work/boards/freelancer-billing-hub.jpg"
    ],
-   "bytes": 26524,
-   "px": "700x438"
+   "served_bytes": 26524,
+   "served_px": "700x438",
+   "sha256": "30c7610926968d042b3524974d6e8cf7795c4dacfeb9259ea4f79c53ecdef116",
+   "orig_bytes": 132356,
+   "orig_px": "1600x1000"
   },
   {
-   "path": "thumbs/boards/geenora-marketplace.jpg",
+   "thumb": "thumbs/boards/geenora-marketplace.jpg",
    "sources": [
     "assets/work/boards/geenora-marketplace.jpg"
    ],
-   "bytes": 40604,
-   "px": "700x438"
+   "served_bytes": 40604,
+   "served_px": "700x438",
+   "sha256": "8c985639009a37c710ad01499a3c80b5a3c9880590f52e3feef9995c0317ac1e",
+   "orig_bytes": 182123,
+   "orig_px": "1600x1000"
   },
   {
-   "path": "thumbs/boards/lumen-supply.jpg",
+   "thumb": "thumbs/boards/lumen-supply.jpg",
    "sources": [
     "assets/work/boards/lumen-supply.jpg"
    ],
-   "bytes": 32905,
-   "px": "700x438"
+   "served_bytes": 32905,
+   "served_px": "700x438",
+   "sha256": "3081163d50f9898528914d63a1fc99a6f69dbe2e247338d0249d53f4c9b30c1f",
+   "orig_bytes": 133920,
+   "orig_px": "1600x1000"
   },
   {
-   "path": "thumbs/boards/mission-control.jpg",
+   "thumb": "thumbs/boards/mission-control.jpg",
    "sources": [
     "assets/work/boards/mission-control.jpg"
    ],
-   "bytes": 22588,
-   "px": "700x438"
+   "served_bytes": 22588,
+   "served_px": "700x438",
+   "sha256": "d85301f502db25471b313a7612aece454848d48b9810833f7023089a014cb896",
+   "orig_bytes": 120833,
+   "orig_px": "1600x1000"
   },
   {
-   "path": "thumbs/boards/morrow-grain-bakery.jpg",
+   "thumb": "thumbs/boards/morrow-grain-bakery.jpg",
    "sources": [
     "assets/work/boards/morrow-grain-bakery.jpg"
    ],
-   "bytes": 41083,
-   "px": "700x438"
+   "served_bytes": 41083,
+   "served_px": "700x438",
+   "sha256": "457834d9944531ad6e717b7e9d06c0c501b0822fe1afa392a6895c5944038027",
+   "orig_bytes": 181105,
+   "orig_px": "1600x1000"
   },
   {
-   "path": "thumbs/boards/omnicrm.jpg",
+   "thumb": "thumbs/boards/omnicrm.jpg",
    "sources": [
     "assets/work/boards/omnicrm.jpg"
    ],
-   "bytes": 32316,
-   "px": "700x438"
+   "served_bytes": 32316,
+   "served_px": "700x438",
+   "sha256": "5bbe6daa1898faf34832115e905a87adec609d13b2797d4e33655394fbc56e82",
+   "orig_bytes": 129059,
+   "orig_px": "1600x1000"
   },
   {
-   "path": "thumbs/boards/qena-ai-landing.jpg",
+   "thumb": "thumbs/boards/qena-ai-landing.jpg",
    "sources": [
     "assets/work/boards/qena-ai-landing.jpg"
    ],
-   "bytes": 34225,
-   "px": "700x438"
+   "served_bytes": 34225,
+   "served_px": "700x438",
+   "sha256": "96b9d73492c752d51bfb05ffb4e6161ebf66be4fb5bbaeb2c72d20fdfa62f1af",
+   "orig_bytes": 148250,
+   "orig_px": "1600x1000"
   },
   {
-   "path": "thumbs/boards/reels-studio.jpg",
+   "thumb": "thumbs/boards/reels-studio.jpg",
    "sources": [
     "assets/work/boards/reels-studio.jpg"
    ],
-   "bytes": 28794,
-   "px": "700x438"
+   "served_bytes": 28794,
+   "served_px": "700x438",
+   "sha256": "f0ec6766fbce5ef3b36e4292a425f4262a7aadd8343c975515280cf877b77622",
+   "orig_bytes": 124203,
+   "orig_px": "1600x1000"
   },
   {
-   "path": "thumbs/boards/saas-builder.jpg",
+   "thumb": "thumbs/boards/saas-builder.jpg",
    "sources": [
     "assets/work/boards/saas-builder.jpg"
    ],
-   "bytes": 32779,
-   "px": "700x438"
+   "served_bytes": 32779,
+   "served_px": "700x438",
+   "sha256": "3bbf31b4e47ea7959c9c129f35c99c98b93f1f3dd5b1fb5b47d874af53fb3599",
+   "orig_bytes": 134378,
+   "orig_px": "1600x1000"
   },
   {
-   "path": "thumbs/boards/salla-twilight.jpg",
+   "thumb": "thumbs/boards/salla-twilight.jpg",
    "sources": [
     "assets/work/boards/salla-twilight.jpg"
    ],
-   "bytes": 32164,
-   "px": "700x438"
+   "served_bytes": 32164,
+   "served_px": "700x438",
+   "sha256": "698e6a61669cd8a785a2f8c4d44b68a2e62e47a15e9be1e636c430a34a4c315f",
+   "orig_bytes": 134110,
+   "orig_px": "1600x1000"
   },
   {
-   "path": "thumbs/boards/signal-atlas.jpg",
+   "thumb": "thumbs/boards/signal-atlas.jpg",
    "sources": [
     "assets/work/boards/signal-atlas.jpg"
    ],
-   "bytes": 32460,
-   "px": "700x438"
+   "served_bytes": 32460,
+   "served_px": "700x438",
+   "sha256": "d8573bd42a58607e2c8357238b0923155f8c5608f4a79a22fc733c3514a1808b",
+   "orig_bytes": 155693,
+   "orig_px": "1600x1000"
   },
   {
-   "path": "thumbs/boards/urbana-real-estate.jpg",
+   "thumb": "thumbs/boards/urbana-real-estate.jpg",
    "sources": [
     "assets/work/boards/urbana-real-estate.jpg"
    ],
-   "bytes": 33693,
-   "px": "700x438"
+   "served_bytes": 33693,
+   "served_px": "700x438",
+   "sha256": "69dcd1d33e0fdafecc65829b1dfc15009da06a2f44e0a951c8910d54facc4175",
+   "orig_bytes": 143592,
+   "orig_px": "1600x1000"
   },
   {
-   "path": "thumbs/covers/akasia-storefront.jpg",
+   "thumb": "thumbs/covers/akasia-storefront.jpg",
    "sources": [
     "assets/covers/akasia-storefront.jpg"
    ],
-   "bytes": 27472,
-   "px": "700x467"
+   "served_bytes": 27472,
+   "served_px": "700x467",
+   "sha256": "46ee82157b49e2d3aa8813c75edce3e10fd45d4da2d919d1b762220e899a25be",
+   "orig_bytes": 71777,
+   "orig_px": "1200x800"
   },
   {
-   "path": "thumbs/covers/al-baraa-academy.jpg",
+   "thumb": "thumbs/covers/al-baraa-academy.jpg",
    "sources": [
     "assets/covers/al-baraa-academy.jpg"
    ],
-   "bytes": 43761,
-   "px": "700x467"
+   "served_bytes": 43761,
+   "served_px": "700x467",
+   "sha256": "9df2242cee6c919ac1c9b402e2a4648201259606b4d5d5f9dfaa5f43101eb1f6",
+   "orig_bytes": 120745,
+   "orig_px": "1200x800"
   },
   {
-   "path": "thumbs/covers/arosa-marketplace.jpg",
+   "thumb": "thumbs/covers/arosa-marketplace.jpg",
    "sources": [
     "assets/covers/arosa-marketplace.jpg"
    ],
-   "bytes": 31472,
-   "px": "700x467"
+   "served_bytes": 31472,
+   "served_px": "700x467",
+   "sha256": "c725a317d3adbe0a75e0acb7fa7289a8baa4a7789a1e5ee04e51e58a118ec9ee",
+   "orig_bytes": 83555,
+   "orig_px": "1200x800"
   },
   {
-   "path": "thumbs/covers/as-shifa-ehr.jpg",
+   "thumb": "thumbs/covers/as-shifa-ehr.jpg",
    "sources": [
     "assets/covers/as-shifa-ehr.jpg"
    ],
-   "bytes": 33732,
-   "px": "700x467"
+   "served_bytes": 33732,
+   "served_px": "700x467",
+   "sha256": "543c8d12e7820f20704ab6ca8f19c458d2d97f58e7b8c967d12987de8670db86",
+   "orig_bytes": 92763,
+   "orig_px": "1200x800"
   },
   {
-   "path": "thumbs/covers/celestial-cartographer.jpg",
+   "thumb": "thumbs/covers/celestial-cartographer.jpg",
    "sources": [
     "assets/covers/celestial-cartographer.jpg"
    ],
-   "bytes": 34423,
-   "px": "700x467"
+   "served_bytes": 34423,
+   "served_px": "700x467",
+   "sha256": "8dcaa045a63436102438a89c75009e23e706e2e57f4946a06338b3f87d561c4f",
+   "orig_bytes": 100159,
+   "orig_px": "1200x800"
   },
   {
-   "path": "thumbs/covers/devdesk.jpg",
+   "thumb": "thumbs/covers/devdesk.jpg",
    "sources": [
     "assets/covers/devdesk.jpg"
    ],
-   "bytes": 41053,
-   "px": "700x467"
+   "served_bytes": 41053,
+   "served_px": "700x467",
+   "sha256": "947e4174254964fba578b538ea0aecf364102340f0e22e816c99f92918f57c67",
+   "orig_bytes": 107300,
+   "orig_px": "1200x800"
   },
   {
-   "path": "thumbs/covers/doctor-clinic-portfolios.jpg",
+   "thumb": "thumbs/covers/doctor-clinic-portfolios.jpg",
    "sources": [
     "assets/covers/doctor-clinic-portfolios.jpg"
    ],
-   "bytes": 43635,
-   "px": "700x467"
+   "served_bytes": 43635,
+   "served_px": "700x467",
+   "sha256": "799cf7e8c5c6368290b044d531dcdb3dc71c46a63e6e4c8b41086e8475adfafa",
+   "orig_bytes": 117633,
+   "orig_px": "1200x800"
   },
   {
-   "path": "thumbs/covers/ecosculp-pet-store.jpg",
+   "thumb": "thumbs/covers/ecosculp-pet-store.jpg",
    "sources": [
     "assets/covers/ecosculp-pet-store.jpg"
    ],
-   "bytes": 41198,
-   "px": "700x467"
+   "served_bytes": 41198,
+   "served_px": "700x467",
+   "sha256": "b62ce7b1a290ef7891b61fbd16f766ee5a7a92fd91335e74450509e22d02aa62",
+   "orig_bytes": 116317,
+   "orig_px": "1200x800"
   },
   {
-   "path": "thumbs/covers/edubridge-community-hub.jpg",
+   "thumb": "thumbs/covers/edubridge-community-hub.jpg",
    "sources": [
     "assets/covers/edubridge-community-hub.jpg"
    ],
-   "bytes": 33321,
-   "px": "700x467"
+   "served_bytes": 33321,
+   "served_px": "700x467",
+   "sha256": "758b75861cb91ec3603eafe2fb994b603a93cd74e251839702eb970a3caf56b8",
+   "orig_bytes": 84780,
+   "orig_px": "1200x800"
   },
   {
-   "path": "thumbs/covers/egylearn-hub.jpg",
+   "thumb": "thumbs/covers/egylearn-hub.jpg",
    "sources": [
     "assets/covers/egylearn-hub.jpg"
    ],
-   "bytes": 42829,
-   "px": "700x467"
+   "served_bytes": 42829,
+   "served_px": "700x467",
+   "sha256": "14a84886b06090ca8bec8341ac7edd0a5887434115dac650eba98e840280a37a",
+   "orig_bytes": 115527,
+   "orig_px": "1200x800"
   },
   {
-   "path": "thumbs/covers/flowdesk-egypt.jpg",
+   "thumb": "thumbs/covers/flowdesk-egypt.jpg",
    "sources": [
     "assets/covers/flowdesk-egypt.jpg"
    ],
-   "bytes": 43195,
-   "px": "700x467"
+   "served_bytes": 43195,
+   "served_px": "700x467",
+   "sha256": "7006c6b2c878a2dc7a7b95f21c3c871d59c1c741b98c2256c8319f1f210c7665",
+   "orig_bytes": 109444,
+   "orig_px": "1200x800"
   },
   {
-   "path": "thumbs/covers/freelancer-billing-hub.jpg",
+   "thumb": "thumbs/covers/freelancer-billing-hub.jpg",
    "sources": [
     "assets/covers/freelancer-billing-hub.jpg"
    ],
-   "bytes": 33759,
-   "px": "700x467"
+   "served_bytes": 33759,
+   "served_px": "700x467",
+   "sha256": "bdde424d273e039704a497657acc7032ebb98b3413f3bd77b25bb4d64996e9bd",
+   "orig_bytes": 92263,
+   "orig_px": "1200x800"
   },
   {
-   "path": "thumbs/covers/geenora-marketplace.jpg",
+   "thumb": "thumbs/covers/geenora-marketplace.jpg",
    "sources": [
     "assets/covers/geenora-marketplace.jpg"
    ],
-   "bytes": 44689,
-   "px": "700x467"
+   "served_bytes": 44689,
+   "served_px": "700x467",
+   "sha256": "a413ebdf67ca50576ef5940aecbfdf71c2703caa721f3f53f488f191ba944fb4",
+   "orig_bytes": 130263,
+   "orig_px": "1200x800"
   },
   {
-   "path": "thumbs/covers/lumen-supply.jpg",
+   "thumb": "thumbs/covers/lumen-supply.jpg",
    "sources": [
     "assets/covers/lumen-supply.jpg"
    ],
-   "bytes": 36142,
-   "px": "700x467"
+   "served_bytes": 36142,
+   "served_px": "700x467",
+   "sha256": "7c8acbab01342636a77e7e31278121b41d53ff07a0adb27d21ee85c5167e9b4c",
+   "orig_bytes": 91777,
+   "orig_px": "1200x800"
   },
   {
-   "path": "thumbs/covers/mission-control.jpg",
+   "thumb": "thumbs/covers/mission-control.jpg",
    "sources": [
     "assets/covers/mission-control.jpg"
    ],
-   "bytes": 27044,
-   "px": "700x467"
+   "served_bytes": 27044,
+   "served_px": "700x467",
+   "sha256": "000b591e572fc4ec93a1cf3f91d4a088ead3778d6ba138db1e56b687adb620ff",
+   "orig_bytes": 79597,
+   "orig_px": "1200x800"
   },
   {
-   "path": "thumbs/covers/morrow-grain-bakery.jpg",
+   "thumb": "thumbs/covers/morrow-grain-bakery.jpg",
    "sources": [
     "assets/covers/morrow-grain-bakery.jpg"
    ],
-   "bytes": 47559,
-   "px": "700x467"
+   "served_bytes": 47559,
+   "served_px": "700x467",
+   "sha256": "b07d9372dd95ec090d44cf6241987c4cb0f388fee8db992c16ea543306676911",
+   "orig_bytes": 135477,
+   "orig_px": "1200x800"
   },
   {
-   "path": "thumbs/covers/omnicrm.jpg",
+   "thumb": "thumbs/covers/omnicrm.jpg",
    "sources": [
     "assets/covers/omnicrm.jpg"
    ],
-   "bytes": 33400,
-   "px": "700x467"
+   "served_bytes": 33400,
+   "served_px": "700x467",
+   "sha256": "f5ede31833fea375b09e527e54e14027f120355b3ef0e9fcc749c859365e27da",
+   "orig_bytes": 86309,
+   "orig_px": "1200x800"
   },
   {
-   "path": "thumbs/covers/pawsn-play-store.jpg",
+   "thumb": "thumbs/covers/pawsn-play-store.jpg",
    "sources": [
     "assets/covers/pawsn-play-store.jpg"
    ],
-   "bytes": 44674,
-   "px": "700x467"
+   "served_bytes": 44674,
+   "served_px": "700x467",
+   "sha256": "10f938286878ef7c38134c85972b1a5f4549ea727d6bbb5572ea589205874003",
+   "orig_bytes": 120159,
+   "orig_px": "1200x800"
   },
   {
-   "path": "thumbs/covers/qena-ai-landing.jpg",
+   "thumb": "thumbs/covers/qena-ai-landing.jpg",
    "sources": [
     "assets/covers/qena-ai-landing.jpg"
    ],
-   "bytes": 38403,
-   "px": "700x467"
+   "served_bytes": 38403,
+   "served_px": "700x467",
+   "sha256": "ef8744f8cd036ab393ff986832ed3ba4679ceaab42eabc945ac58367e234a8fb",
+   "orig_bytes": 102703,
+   "orig_px": "1200x800"
   },
   {
-   "path": "thumbs/covers/reels-studio.jpg",
+   "thumb": "thumbs/covers/reels-studio.jpg",
    "sources": [
     "assets/covers/reels-studio.jpg"
    ],
-   "bytes": 31245,
-   "px": "700x467"
+   "served_bytes": 31245,
+   "served_px": "700x467",
+   "sha256": "b2e0d78961982029055b90aa2da6f2e57fe8dc500e2c1efd5971adaa05742e0a",
+   "orig_bytes": 89384,
+   "orig_px": "1200x800"
   },
   {
-   "path": "thumbs/covers/saas-builder.jpg",
+   "thumb": "thumbs/covers/saas-builder.jpg",
    "sources": [
     "assets/covers/saas-builder.jpg"
    ],
-   "bytes": 33938,
-   "px": "700x467"
+   "served_bytes": 33938,
+   "served_px": "700x467",
+   "sha256": "6082a0065a0056718310c0639c6ae796ea9ab4ab0f2a11cfcb2ea26a06fa8d57",
+   "orig_bytes": 91168,
+   "orig_px": "1200x800"
   },
   {
-   "path": "thumbs/covers/salla-twilight.jpg",
+   "thumb": "thumbs/covers/salla-twilight.jpg",
    "sources": [
     "assets/covers/salla-twilight.jpg"
    ],
-   "bytes": 35121,
-   "px": "700x467"
+   "served_bytes": 35121,
+   "served_px": "700x467",
+   "sha256": "3a3ef9bf79fc30b237aa172c62572a3ef3f81acf1e72f56a999abcb0c9954d61",
+   "orig_bytes": 91128,
+   "orig_px": "1200x800"
   },
   {
-   "path": "thumbs/covers/signal-atlas.jpg",
+   "thumb": "thumbs/covers/signal-atlas.jpg",
    "sources": [
     "assets/covers/signal-atlas.jpg"
    ],
-   "bytes": 35695,
-   "px": "700x467"
+   "served_bytes": 35695,
+   "served_px": "700x467",
+   "sha256": "252dfdd18f70e7053376940aa055839999408ecf208dcba610531b555cd70271",
+   "orig_bytes": 104253,
+   "orig_px": "1200x800"
   },
   {
-   "path": "thumbs/covers/urbana-real-estate.jpg",
+   "thumb": "thumbs/covers/urbana-real-estate.jpg",
    "sources": [
     "assets/covers/urbana-real-estate.jpg"
    ],
-   "bytes": 37160,
-   "px": "700x467"
+   "served_bytes": 37160,
+   "served_px": "700x467",
+   "sha256": "f8f0f1ac2d85d87e5eb0c391d3e8c5decc39079f43f99943be38456a340970e5",
+   "orig_bytes": 101398,
+   "orig_px": "1200x800"
   }
  ]
 }

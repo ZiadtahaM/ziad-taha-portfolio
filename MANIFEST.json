@@ -1,0 +1,403 @@
+{
+ "generated": "2026-12-19",
+ "count": 49,
+ "method": "Re-encoded in the browser from the repository originals already in assets/: each drawn to a canvas at 700px wide, same aspect ratio, exported as image/jpeg at quality 0.82. These are NOT the bytes of the separate thumbs-700-q82 set made outside the browser. The byte counts here are the bytes actually committed, so a difference against any other manifest is expected and is not a changed image.",
+ "source_dirs": [
+  "assets/work/boards/",
+  "assets/covers/"
+ ],
+ "files": [
+  {
+   "path": "thumbs/boards/akasia-storefront.jpg",
+   "sources": [
+    "assets/work/boards/akasia-storefront.jpg"
+   ],
+   "bytes": 25652,
+   "px": "700x438"
+  },
+  {
+   "path": "thumbs/boards/akasiagum.jpg",
+   "sources": [
+    "assets/work/boards/akasiagum.jpg"
+   ],
+   "bytes": 42257,
+   "px": "700x438"
+  },
+  {
+   "path": "thumbs/boards/al-baraa-academy.jpg",
+   "sources": [
+    "assets/work/boards/al-baraa-academy.jpg"
+   ],
+   "bytes": 39910,
+   "px": "700x438"
+  },
+  {
+   "path": "thumbs/boards/arosa-marketplace.jpg",
+   "sources": [
+    "assets/work/boards/arosa-marketplace.jpg"
+   ],
+   "bytes": 26193,
+   "px": "700x438"
+  },
+  {
+   "path": "thumbs/boards/as-shifa-ehr.jpg",
+   "sources": [
+    "assets/work/boards/as-shifa-ehr.jpg"
+   ],
+   "bytes": 30990,
+   "px": "700x438"
+  },
+  {
+   "path": "thumbs/boards/bayt.jpg",
+   "sources": [
+    "assets/work/boards/bayt.jpg"
+   ],
+   "bytes": 34386,
+   "px": "700x438"
+  },
+  {
+   "path": "thumbs/boards/celestial-cartographer.jpg",
+   "sources": [
+    "assets/work/boards/celestial-cartographer.jpg"
+   ],
+   "bytes": 30633,
+   "px": "700x438"
+  },
+  {
+   "path": "thumbs/boards/devdesk.jpg",
+   "sources": [
+    "assets/work/boards/devdesk.jpg"
+   ],
+   "bytes": 36933,
+   "px": "700x438"
+  },
+  {
+   "path": "thumbs/boards/doctor-clinic-portfolios.jpg",
+   "sources": [
+    "assets/work/boards/doctor-clinic-portfolios.jpg"
+   ],
+   "bytes": 37944,
+   "px": "700x438"
+  },
+  {
+   "path": "thumbs/boards/edubridge-community-hub.jpg",
+   "sources": [
+    "assets/work/boards/edubridge-community-hub.jpg"
+   ],
+   "bytes": 31468,
+   "px": "700x438"
+  },
+  {
+   "path": "thumbs/boards/egylearn-hub.jpg",
+   "sources": [
+    "assets/work/boards/egylearn-hub.jpg"
+   ],
+   "bytes": 30880,
+   "px": "700x438"
+  },
+  {
+   "path": "thumbs/boards/facemark.jpg",
+   "sources": [
+    "assets/work/boards/facemark.jpg"
+   ],
+   "bytes": 36232,
+   "px": "700x438"
+  },
+  {
+   "path": "thumbs/boards/flowdesk-egypt.jpg",
+   "sources": [
+    "assets/work/boards/flowdesk-egypt.jpg"
+   ],
+   "bytes": 38412,
+   "px": "700x438"
+  },
+  {
+   "path": "thumbs/boards/freelancer-billing-hub.jpg",
+   "sources": [
+    "assets/work/boards/freelancer-billing-hub.jpg"
+   ],
+   "bytes": 26524,
+   "px": "700x438"
+  },
+  {
+   "path": "thumbs/boards/geenora-marketplace.jpg",
+   "sources": [
+    "assets/work/boards/geenora-marketplace.jpg"
+   ],
+   "bytes": 40604,
+   "px": "700x438"
+  },
+  {
+   "path": "thumbs/boards/lumen-supply.jpg",
+   "sources": [
+    "assets/work/boards/lumen-supply.jpg"
+   ],
+   "bytes": 32905,
+   "px": "700x438"
+  },
+  {
+   "path": "thumbs/boards/mission-control.jpg",
+   "sources": [
+    "assets/work/boards/mission-control.jpg"
+   ],
+   "bytes": 22588,
+   "px": "700x438"
+  },
+  {
+   "path": "thumbs/boards/morrow-grain-bakery.jpg",
+   "sources": [
+    "assets/work/boards/morrow-grain-bakery.jpg"
+   ],
+   "bytes": 41083,
+   "px": "700x438"
+  },
+  {
+   "path": "thumbs/boards/omnicrm.jpg",
+   "sources": [
+    "assets/work/boards/omnicrm.jpg"
+   ],
+   "bytes": 32316,
+   "px": "700x438"
+  },
+  {
+   "path": "thumbs/boards/qena-ai-landing.jpg",
+   "sources": [
+    "assets/work/boards/qena-ai-landing.jpg"
+   ],
+   "bytes": 34225,
+   "px": "700x438"
+  },
+  {
+   "path": "thumbs/boards/reels-studio.jpg",
+   "sources": [
+    "assets/work/boards/reels-studio.jpg"
+   ],
+   "bytes": 28794,
+   "px": "700x438"
+  },
+  {
+   "path": "thumbs/boards/saas-builder.jpg",
+   "sources": [
+    "assets/work/boards/saas-builder.jpg"
+   ],
+   "bytes": 32779,
+   "px": "700x438"
+  },
+  {
+   "path": "thumbs/boards/salla-twilight.jpg",
+   "sources": [
+    "assets/work/boards/salla-twilight.jpg"
+   ],
+   "bytes": 32164,
+   "px": "700x438"
+  },
+  {
+   "path": "thumbs/boards/signal-atlas.jpg",
+   "sources": [
+    "assets/work/boards/signal-atlas.jpg"
+   ],
+   "bytes": 32460,
+   "px": "700x438"
+  },
+  {
+   "path": "thumbs/boards/urbana-real-estate.jpg",
+   "sources": [
+    "assets/work/boards/urbana-real-estate.jpg"
+   ],
+   "bytes": 33693,
+   "px": "700x438"
+  },
+  {
+   "path": "thumbs/covers/akasia-storefront.jpg",
+   "sources": [
+    "assets/covers/akasia-storefront.jpg"
+   ],
+   "bytes": 27472,
+   "px": "700x467"
+  },
+  {
+   "path": "thumbs/covers/al-baraa-academy.jpg",
+   "sources": [
+    "assets/covers/al-baraa-academy.jpg"
+   ],
+   "bytes": 43761,
+   "px": "700x467"
+  },
+  {
+   "path": "thumbs/covers/arosa-marketplace.jpg",
+   "sources": [
+    "assets/covers/arosa-marketplace.jpg"
+   ],
+   "bytes": 31472,
+   "px": "700x467"
+  },
+  {
+   "path": "thumbs/covers/as-shifa-ehr.jpg",
+   "sources": [
+    "assets/covers/as-shifa-ehr.jpg"
+   ],
+   "bytes": 33732,
+   "px": "700x467"
+  },
+  {
+   "path": "thumbs/covers/celestial-cartographer.jpg",
+   "sources": [
+    "assets/covers/celestial-cartographer.jpg"
+   ],
+   "bytes": 34423,
+   "px": "700x467"
+  },
+  {
+   "path": "thumbs/covers/devdesk.jpg",
+   "sources": [
+    "assets/covers/devdesk.jpg"
+   ],
+   "bytes": 41053,
+   "px": "700x467"
+  },
+  {
+   "path": "thumbs/covers/doctor-clinic-portfolios.jpg",
+   "sources": [
+    "assets/covers/doctor-clinic-portfolios.jpg"
+   ],
+   "bytes": 43635,
+   "px": "700x467"
+  },
+  {
+   "path": "thumbs/covers/ecosculp-pet-store.jpg",
+   "sources": [
+    "assets/covers/ecosculp-pet-store.jpg"
+   ],
+   "bytes": 41198,
+   "px": "700x467"
+  },
+  {
+   "path": "thumbs/covers/edubridge-community-hub.jpg",
+   "sources": [
+    "assets/covers/edubridge-community-hub.jpg"
+   ],
+   "bytes": 33321,
+   "px": "700x467"
+  },
+  {
+   "path": "thumbs/covers/egylearn-hub.jpg",
+   "sources": [
+    "assets/covers/egylearn-hub.jpg"
+   ],
+   "bytes": 42829,
+   "px": "700x467"
+  },
+  {
+   "path": "thumbs/covers/flowdesk-egypt.jpg",
+   "sources": [
+    "assets/covers/flowdesk-egypt.jpg"
+   ],
+   "bytes": 43195,
+   "px": "700x467"
+  },
+  {
+   "path": "thumbs/covers/freelancer-billing-hub.jpg",
+   "sources": [
+    "assets/covers/freelancer-billing-hub.jpg"
+   ],
+   "bytes": 33759,
+   "px": "700x467"
+  },
+  {
+   "path": "thumbs/covers/geenora-marketplace.jpg",
+   "sources": [
+    "assets/covers/geenora-marketplace.jpg"
+   ],
+   "bytes": 44689,
+   "px": "700x467"
+  },
+  {
+   "path": "thumbs/covers/lumen-supply.jpg",
+   "sources": [
+    "assets/covers/lumen-supply.jpg"
+   ],
+   "bytes": 36142,
+   "px": "700x467"
+  },
+  {
+   "path": "thumbs/covers/mission-control.jpg",
+   "sources": [
+    "assets/covers/mission-control.jpg"
+   ],
+   "bytes": 27044,
+   "px": "700x467"
+  },
+  {
+   "path": "thumbs/covers/morrow-grain-bakery.jpg",
+   "sources": [
+    "assets/covers/morrow-grain-bakery.jpg"
+   ],
+   "bytes": 47559,
+   "px": "700x467"
+  },
+  {
+   "path": "thumbs/covers/omnicrm.jpg",
+   "sources": [
+    "assets/covers/omnicrm.jpg"
+   ],
+   "bytes": 33400,
+   "px": "700x467"
+  },
+  {
+   "path": "thumbs/covers/pawsn-play-store.jpg",
+   "sources": [
+    "assets/covers/pawsn-play-store.jpg"
+   ],
+   "bytes": 44674,
+   "px": "700x467"
+  },
+  {
+   "path": "thumbs/covers/qena-ai-landing.jpg",
+   "sources": [
+    "assets/covers/qena-ai-landing.jpg"
+   ],
+   "bytes": 38403,
+   "px": "700x467"
+  },
+  {
+   "path": "thumbs/covers/reels-studio.jpg",
+   "sources": [
+    "assets/covers/reels-studio.jpg"
+   ],
+   "bytes": 31245,
+   "px": "700x467"
+  },
+  {
+   "path": "thumbs/covers/saas-builder.jpg",
+   "sources": [
+    "assets/covers/saas-builder.jpg"
+   ],
+   "bytes": 33938,
+   "px": "700x467"
+  },
+  {
+   "path": "thumbs/covers/salla-twilight.jpg",
+   "sources": [
+    "assets/covers/salla-twilight.jpg"
+   ],
+   "bytes": 35121,
+   "px": "700x467"
+  },
+  {
+   "path": "thumbs/covers/signal-atlas.jpg",
+   "sources": [
+    "assets/covers/signal-atlas.jpg"
+   ],
+   "bytes": 35695,
+   "px": "700x467"
+  },
+  {
+   "path": "thumbs/covers/urbana-real-estate.jpg",
+   "sources": [
+    "assets/covers/urbana-real-estate.jpg"
+   ],
+   "bytes": 37160,
+   "px": "700x467"
+  }
+ ]
+}

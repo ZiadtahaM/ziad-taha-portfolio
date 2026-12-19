@@ -87,6 +87,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"Case studies","description":"Five projects with real numbers: a NestJS attendance API, an Angular storefront, a cold-outbound experiment, a ZATCA bridge and a WhatsApp beta.","url":"https://ziadtaham.github.io/ziad-taha-portfolio/case-studies.html","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Ziad Taha","url":"https://ziadtaham.github.io/ziad-taha-portfolio/"}}</script>
 <style>
 .case-shot{margin:26px 0 6px;max-width:820px}
+.case-shot a{display:block;line-height:0;cursor:zoom-in}
 .case-shot img{width:100%;height:auto;display:block;border:1px solid #e2ddd3;border-radius:10px}
 .case-shot figcaption{font-size:14px;line-height:1.6;color:#6b665c;margin-top:8px}
 .case-live,.case-numbers{line-height:1.8;max-width:760px;margin:12px 0 0}
@@ -105,7 +106,7 @@
 <p style="line-height:1.8;max-width:760px"><a href="work/arabic-first-and-zatca.html">Arabic first, then invoices</a>: RTL handled as architecture rather than translation, and a ZATCA Phase 2 e-invoicing bridge whose signature has to survive a tax authority's canonicaliser.</p>
 <p style="line-height:1.8;max-width:760px"><a href="work/akasiagum-client.html">akasiagum.com: a client store, from brief to live</a>: a client engagement end to end, what shipped, and what the site deliberately does not do.</p>
 
-<figure class="case-shot"><img src="assets/work/shots/case-akasia-shop.jpg" alt="The akasiagum.com shop page with product photography rendering" width="1280" height="720" loading="lazy"><figcaption>akasiagum.com today: the shop page with its product photography rendering, four cards at SAR 48.</figcaption></figure>
+<figure class="case-shot"><a href="assets/work/shots/case-akasia-shop.jpg" target="_blank" rel="noopener"><img src="assets/work/shots/case-akasia-shop.jpg" alt="The akasiagum.com shop page with product photography rendering" width="1280" height="720" loading="lazy"></a><figcaption>akasiagum.com today: the shop page with its product photography rendering, four cards at SAR 48.</figcaption></figure>
 <p class="case-live"><b>Live:</b> <a href="https://akasiagum.com/shop/">akasiagum.com/shop</a> &middot; a client store in Saudi Arabia, Arabic first</p>
 <p class="case-numbers"><b>In numbers:</b> 14 image elements on the shop page, the cashew and doum sets all returning 200, and every product card priced at SAR 48.</p>
 </div></section>
@@ -118,7 +119,7 @@
 <p class="honest-note">Limits, stated plainly: hosting and end-to-end recognition are not verified. Real biometric use requires privacy, consent and recognition-error testing.</p>
 <p>Source: <a href="https://github.com/ZiadtahaM/FaceMark">the repository</a> &middot; <a href="https://dev.to/ziadtaha/i-wrote-a-circuit-breaker-and-a-bitcask-style-wal-engine-for-my-face-recognition-api-with-real-1gcp">the circuit breaker and WAL write-up</a></p>
 
-<figure class="case-shot"><img src="assets/work/shots/case-facemark.jpg" alt="The FaceMark space on Hugging Face" width="1280" height="720" loading="lazy"><figcaption>The FaceMark space on Hugging Face. It is a written architecture note, not a running demo: the API and the Python recognition service run locally, which is what the limits note above says.</figcaption></figure>
+<figure class="case-shot"><a href="assets/work/shots/case-facemark.jpg" target="_blank" rel="noopener"><img src="assets/work/shots/case-facemark.jpg" alt="The FaceMark space on Hugging Face" width="1280" height="720" loading="lazy"></a><figcaption>The FaceMark space on Hugging Face. It is a written architecture note, not a running demo: the API and the Python recognition service run locally, which is what the limits note above says.</figcaption></figure>
 <p class="case-live"><b>Live:</b> <a href="https://huggingface.co/spaces/ZiadtahaM/facemark">the space on Hugging Face</a> &middot; the code is at <a href="https://github.com/ZiadtahaM/FaceMark">github.com/ZiadtahaM/FaceMark</a></p>
 <p class="case-numbers"><b>In numbers:</b> 45 Jest tests on the NestJS API, and the face recognition runs as a separate Python service behind a hand-written circuit breaker, so a slow or failing model cannot take the API down.</p>
 </div></section>
@@ -130,7 +131,7 @@
 <p class="honest-note">Limits: this is a frontend project, not a custom commerce backend or a payment platform. The repository documents setup and remaining limitations.</p>
 <p>Source: <a href="https://github.com/ZiadtahaM/ecommerce-fullstack-app">the repository</a> &middot; <a href="https://dev.to/ziadtaha/i-built-an-angular-17-ssr-storefront-on-a-third-party-api-heres-what-ssr-actually-changes-with-548d">the Angular 17 SSR write-up</a></p>
 
-<figure class="case-shot"><img src="assets/work/shots/case-ecommerce.jpg" alt="The Angular 17 storefront demo running" width="1280" height="720" loading="lazy"><figcaption>The storefront demo as it is served today: the product grid is in the HTML before any JavaScript runs.</figcaption></figure>
+<figure class="case-shot"><a href="assets/work/shots/case-ecommerce.jpg" target="_blank" rel="noopener"><img src="assets/work/shots/case-ecommerce.jpg" alt="The Angular 17 storefront demo running" width="1280" height="720" loading="lazy"></a><figcaption>The storefront demo as it is served today: the product grid is in the HTML before any JavaScript runs.</figcaption></figure>
 <p class="case-live"><b>Live:</b> <a href="https://ziadtaham.github.io/ecommerce-fullstack-app/">the live storefront</a> &middot; the SSR entry point is in the repository</p>
 <p class="case-numbers"><b>In numbers:</b> Angular 17.3.12. The served page is 19,983 bytes with the product grid already inside it, prerendered at build.</p>
 </div></section>
@@ -143,7 +144,7 @@
 <p style="line-height:1.8;max-width:760px">So the push became an audit. I open the site, find one defect I can prove - a page that returns 404, a phone number that reaches nobody, a booking button that does nothing - write it down with the evidence, and only then send a short letter with the CV attached. For a small Arabic-first business the same idea ships as a free one-page client discovery sheet they can use with me or without me: <a href="https://ziadtaham.github.io/ziad-taha-portfolio/free-sheet.html">the discovery sheet, free</a>. If I cannot write the specific line about the business, that business does not get an email.</p>
 <p>Source: <a href="https://dev.to/ziadtaha/i-emailed-404-businesses-about-their-websites-6-replied-0-said-yes-heres-what-the-replies-30ma">the full numbers</a></p>
 
-<figure class="case-shot"><img src="assets/work/shots/case-email.jpg" alt="The dev.to write-up of the 393-email experiment" width="1280" height="720" loading="lazy"><figcaption>The write-up with every number kept, published 26 November 2026.</figcaption></figure>
+<figure class="case-shot"><a href="assets/work/shots/case-email.jpg" target="_blank" rel="noopener"><img src="assets/work/shots/case-email.jpg" alt="The dev.to write-up of the 393-email experiment" width="1280" height="720" loading="lazy"></a><figcaption>The write-up with every number kept, published 26 November 2026.</figcaption></figure>
 <p class="case-live"><b>Live:</b> <a href="https://dev.to/ziadtaha/i-emailed-404-businesses-about-their-websites-6-replied-0-said-yes-heres-what-the-replies-30ma">the full numbers</a> &middot; no rounding, including the part where nobody said yes</p>
 <p class="case-numbers"><b>In numbers:</b> 393 email addresses, 6 contact-form submissions, 3 hard bounces, 6 human replies, 0 yes. A 1.5 percent human reply rate.</p>
 </div></section>
@@ -155,7 +156,7 @@
 <p class="honest-note">Limits, stated plainly: verified against the ZATCA developer-portal sandbox on 13 December 2026, on the run committed in the bridge repository (<a href="https://github.com/ZiadtahaM/zatca-salla-bridge/tree/master/evidence/sandbox-run-2026-12-13">evidence/sandbox-run-2026-12-13</a>), reporting request 12fe243d-9933-4fb8-b738-6546f33f9bcc. CSR onboarding works, all six compliance documents are accepted, a production CSID is issued for the test VAT, standard B2B invoices clear with 202 CLEARED (request 92f82cf4-9a80-4f65-801d-63d1ee9ab3c6), and a simplified B2C invoice reports with 200 REPORTED. An earlier run on 8 December returned 400 signed-properties-hashing from that same endpoint (request 15d7eec5-db17-46ec-a2c2-c23654fb7858); the cause was one canonicalisation byte in the SignedProperties element, fixed on 13 December. Nothing has been tested against production Fatoora or with a real taxpayer's credentials.</p>
 <p>Source: <a href="https://ziadtaham.github.io/zatca-salla-bridge/">the project overview</a> &middot; <a href="https://github.com/ZiadtahaM/zatca-salla-bridge">the bridge source</a></p>
 
-<figure class="case-shot"><img src="assets/work/shots/case-zatca.jpg" alt="The ZATCA bridge overview page" width="1280" height="720" loading="lazy"><figcaption>The bridge overview page, and the run it reports is committed in the repository.</figcaption></figure>
+<figure class="case-shot"><a href="assets/work/shots/case-zatca.jpg" target="_blank" rel="noopener"><img src="assets/work/shots/case-zatca.jpg" alt="The ZATCA bridge overview page" width="1280" height="720" loading="lazy"></a><figcaption>The bridge overview page, and the run it reports is committed in the repository.</figcaption></figure>
 <p class="case-live"><b>Live:</b> <a href="https://ziadtaham.github.io/zatca-salla-bridge/">the project overview</a> &middot; the evidence is at <a href="https://github.com/ZiadtahaM/zatca-salla-bridge/tree/master/evidence/sandbox-run-2026-12-13">evidence/sandbox-run-2026-12-13</a></p>
 <p class="case-numbers"><b>In numbers:</b> 6 compliance documents accepted, B2B clearance 202 CLEARED, B2C reporting 200 REPORTED, all on the 13 December 2026 run: request ids 92f82cf4-9a80-4f65-801d-63d1ee9ab3c6 and 12fe243d-9933-4fb8-b738-6546f33f9bcc.</p>
 </div></section>
@@ -169,7 +170,7 @@
 <p style="line-height:1.8;max-width:760px">Open it: <a href="https://bayt-app-xi.vercel.app">bayt-app-xi.vercel.app</a>, a public beta with open registration and billing not live.</p>
 
 
-<figure class="case-shot"><img src="assets/work/shots/case-bayt.jpg" alt="The BAYT beta landing page" width="1280" height="720" loading="lazy"><figcaption>The beta landing page at bayt-app-xi.vercel.app, open to anyone. Signup and invite flows work signed out.</figcaption></figure>
+<figure class="case-shot"><a href="assets/work/shots/case-bayt.jpg" target="_blank" rel="noopener"><img src="assets/work/shots/case-bayt.jpg" alt="The BAYT beta landing page" width="1280" height="720" loading="lazy"></a><figcaption>The beta landing page at bayt-app-xi.vercel.app, open to anyone. Signup and invite flows work signed out.</figcaption></figure>
 <p class="case-live"><b>Live:</b> <a href="https://bayt-app-xi.vercel.app">the live beta</a> &middot; a public beta on seeded demo data, with billing not live</p>
 <p class="case-numbers"><b>In numbers:</b> In the seeded demo agency the manager dashboard reads 18 clients, 14 leads in, 142 messages sent, a 94 percent response rate and a 24.6 percent conversion panel. Seeded demo data, not a client.</p>
 </div></section>
@@ -179,7 +180,7 @@
 <p class="section-subtext">Page weight, request count, and the files that return 404. Measured, not estimated.</p>
 <p style="line-height:1.8;max-width:760px">Three live Egyptian sites opened on a phone and measured file by file, with the command behind every number printed at the end of the page. No client is named without permission. The write-up is in Arabic: <a href="teardowns.html">three sites, measured</a>.</p>
 
-<figure class="case-shot"><img src="assets/work/shots/case-teardowns.jpg" alt="The Arabic teardown of three Egyptian sites, measured file by file" width="1280" height="720" loading="lazy"><figcaption>The Arabic write-up: three live Egyptian sites, measured file by file, with the command behind every number printed at the end.</figcaption></figure>
+<figure class="case-shot"><a href="assets/work/shots/case-teardowns.jpg" target="_blank" rel="noopener"><img src="assets/work/shots/case-teardowns.jpg" alt="The Arabic teardown of three Egyptian sites, measured file by file" width="1280" height="720" loading="lazy"></a><figcaption>The Arabic write-up: three live Egyptian sites, measured file by file, with the command behind every number printed at the end.</figcaption></figure>
 <p class="case-live"><b>Live:</b> <a href="https://ziadtaham.github.io/ziad-taha-portfolio/teardowns.html">the measured write-up</a> &middot; in Arabic, with the method at the end</p>
 <p class="case-numbers"><b>In numbers:</b> On the first site, 29 of its 32 files return 404, the page is 30 KB, and the server answers in 49 ms.</p>
 </div></section>

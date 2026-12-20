@@ -10,9 +10,9 @@
  "note": "Served files differ from the zip I generated earlier: the push re-encoded them at a slightly higher quality, so these are the authoritative numbers.",
  "files": [
   {
-   "thumb": "thumbs/boards/akasia-storefront.jpg",
+   "thumb": "thumbs/boards/storefront-demo.jpg",
    "sources": [
-    "assets/work/boards/akasia-storefront.jpg"
+    "assets/work/boards/storefront-demo.jpg"
    ],
    "served_bytes": 25652,
    "served_px": "700x438",
@@ -285,9 +285,9 @@
    "orig_px": "1600x1000"
   },
   {
-   "thumb": "thumbs/covers/akasia-storefront.jpg",
+   "thumb": "thumbs/covers/storefront-demo.jpg",
    "sources": [
-    "assets/covers/akasia-storefront.jpg"
+    "assets/covers/storefront-demo.jpg"
    ],
    "served_bytes": 27472,
    "served_px": "700x467",

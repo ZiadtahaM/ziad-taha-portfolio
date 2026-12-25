@@ -32,6 +32,14 @@ nav.more{margin:44px 0 0;border-top:1px solid var(--line);padding-top:22px}
 nav.more h2{font-size:19px;margin:0 0 10px}
 nav.more a{color:var(--accent)}
 footer{margin:50px 0 0;padding:26px 20px;background:var(--soft);border-top:1px solid var(--line);font-size:15px;color:var(--muted)}
+
+.tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:18px 0;border-radius:8px}
+.tablewrap table{margin:0}
+.tablewrap::-webkit-scrollbar{height:8px}
+.tablewrap::-webkit-scrollbar-thumb{background:#c9cfd8;border-radius:4px}
+.hint{font-size:14px;color:var(--muted);margin:-6px 0 20px}
+html,body{max-width:100%}
+td[dir="ltr"]{unicode-bidi:isolate}
 </style>
 </head>
 <body>
@@ -39,6 +47,8 @@ footer{margin:50px 0 0;padding:26px 20px;background:var(--soft);border-top:1px s
 <main class="wrap">
 <h1>الفاتورة على واتساب: كيف تمنع ضياع فلوس اشتغلتها</h1>
 <p class="lead">أغلب الفلوس التي تضيع في الشغل الحر لا تضيع لأن العميل نصّاب، بل لأن الفاتورة بقت رسالة في واتساب: مفيش رقم، ومفيش تاريخ استحقاق، ومفيش سجل يقول لك مين دفع ومين لسه. الحل مش برنامج كبير، الحل ثلاث حاجات: رقم، وحالة، ومتابعة مكتوبة. الطريقة كلها هنا، وتقدر تنفذها النهارده.</p>
+<a class="cta top" href="https://ziadtaha.gumroad.com/l/invoice-quote-generator">تحميل ملف الفواتير وعروض الأسعار — 8 دولار</a>
+
 
 <h2>المشكلة الحقيقية</h2>
 <p>لما تبعت فاتورة في رسالة، هي بتتشابه مع عشر رسائل تانية في نفس المحادثة. بعد أسبوعين، مفيش طريقة تقول "الفاتورة رقم كام، وإمتى بعتها، وهل العميل فتحها". والمتابعة بتتحول لطلب شخصي محرج، فتأجلها، فالفلوس تتأخر، وفي ناس بتنساها فعلًا.</p>
@@ -63,13 +73,13 @@ footer{margin:50px 0 0;padding:26px 20px;background:var(--soft);border-top:1px s
 <p>البيانات الرابعة هي الأكثر نسيانًا، وهي التي تصنع أسبوع تأخير: العميل جاهز يدفع، ومش لاقي رقم المحفظة في الفاتورة، فبيأجل.</p>
 
 <h2>3. الحالة: أربع كلمات تنهي الفوضى</h2>
-<table>
+<div class="tablewrap"><table>
 <tr><th>الحالة</th><th>معناها</th><th>اللي تعمله</th></tr>
 <tr><td>اتبعتت</td><td>خرجت من عندك</td><td>اكتب تاريخ الإرسال</td></tr>
 <tr><td>اتقرت</td><td>العميل رد أو أكد الاستلام</td><td>مفيش، استنى الاستحقاق</td></tr>
 <tr><td>اتدفعت</td><td>الفلوس وصلت فعلًا</td><td>سجّل تاريخ التحصيل وابعث إيصال</td></tr>
 <tr><td>متأخرة</td><td>فات الاستحقاق</td><td>متابعة مكتوبة، مش مكالمة اعتذار</td></tr>
-</table>
+</table></div>
 <p>جدول من أربعة أعمدة كفاية: الرقم، العميل، المبلغ، الحالة. تفتحه مرة في الأسبوع، وبتعرف بالأرقام مين متأخر.</p>
 
 <h2>4. المتابعة: النصوص جاهزة، انسخها</h2>
@@ -84,7 +94,7 @@ footer{margin:50px 0 0;padding:26px 20px;background:var(--soft);border-top:1px s
 <p>الإيصال ده مش مجاملة، هو اللي بيخلي العميل يدفع تاني بسهولة، وبيقلل سؤال "أنا دفعت ده؟" في المشروع الجاي.</p>
 
 <h2>مثال كامل بالأرقام</h2>
-<table>
+<div class="tablewrap"><table>
 <tr><th>البند</th><th>القيمة</th></tr>
 <tr><td>تصميم صفحة هبوط</td><td>6,000 جنيه</td></tr>
 <tr><td>كتابة نصوص الصفحة</td><td>2,000 جنيه</td></tr>
@@ -92,7 +102,7 @@ footer{margin:50px 0 0;padding:26px 20px;background:var(--soft);border-top:1px s
 <tr><td>خصم عميل متكرر 10%</td><td>-800 جنيه</td></tr>
 <tr><td>الإجمالي</td><td>7,200 جنيه</td></tr>
 <tr><td>الاستحقاق</td><td>بعد 7 أيام من تاريخ الفاتورة</td></tr>
-</table>
+</table></div>
 <p>لو الرقم ده اتكتب في ملف اسمه INV-2027-014، وبعته برسالة فيها تاريخ الاستحقاق ورقم الإنستاباي، وبعد 7 أيام بعت الرسالة الأولى، احتمال التحصيل في أوله أعلى بكتير من فاتورة اسمها "فاتورة.pdf".</p>
 
 <h2>الملف الجاهز</h2>

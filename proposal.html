@@ -35,6 +35,14 @@ nav.more ul{padding-inline-start:20px}
 nav.more a{color:var(--accent)}
 footer{margin:50px 0 0;padding:26px 20px;background:var(--soft);border-top:1px solid var(--line);font-size:15px;color:var(--muted)}
 code{background:#eef1f5;padding:2px 6px;border-radius:4px;font-size:16px}
+
+.tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:18px 0;border-radius:8px}
+.tablewrap table{margin:0}
+.tablewrap::-webkit-scrollbar{height:8px}
+.tablewrap::-webkit-scrollbar-thumb{background:#c9cfd8;border-radius:4px}
+.hint{font-size:14px;color:var(--muted);margin:-6px 0 20px}
+html,body{max-width:100%}
+td[dir="ltr"]{unicode-bidi:isolate}
 </style>
 </head>
 <body>
@@ -42,6 +50,8 @@ code{background:#eef1f5;padding:2px 6px;border-radius:4px;font-size:16px}
 <main class="wrap">
 <h1>قالب عرض سعر جاهز: ما يجب أن يكون في العرض قبل أن ترسله</h1>
 <p class="lead">العميل لا يرفض عرضك لأنه غالي. يرفضه لأنه غير واضح: لا يعرف ماذا ستحصل عليه مقابل المبلغ، ولا متى، ولا ماذا يحدث لو تغيّر الطلب. هذا الشرح يعطيك الأجزاء السبعة التي يحتاجها أي عرض سعر، ونصًا جاهزًا لكل جزء، ومثالًا كاملًا بالأرقام.</p>
+<a class="cta top" href="https://ziadtaha.gumroad.com/l/free-proposal-template">تحميل قالب عرض السعر مجانًا</a>
+
 
 <h2>قبل القالب: ثلاثة قرارات</h2>
 <p>قبل أن تفتح الملف، احسم ثلاث نقاط. لو لم تحسمها ستكتب عرضًا مهذبًا لا يقول شيئًا.</p>
@@ -71,13 +81,13 @@ code{background:#eef1f5;padding:2px 6px;border-radius:4px;font-size:16px}
 
 <h3>4. السعر وطريقة الدفع</h3>
 <p>اكتب الإجمالي أولًا، ثم قسّمه. العميل الذي يرى رقمًا واحدًا واضحًا يفاوض على الرقم، والعميل الذي يرى سبعة أرقام متفرقة يشك.</p>
-<table>
+<div class="tablewrap"><table>
 <tr><th>البند</th><th>المبلغ</th></tr>
 <tr><td>تصميم وتنفيذ خمس صفحات</td><td>18,000 جنيه</td></tr>
 <tr><td>مقدمة عند التوقيع (50%)</td><td>9,000 جنيه</td></tr>
 <tr><td>عند التسليم وقبول العمل (50%)</td><td>9,000 جنيه</td></tr>
 <tr><td><strong>الإجمالي</strong></td><td><strong>18,000 جنيه</strong></td></tr>
-</table>
+</table></div>
 
 <h3>5. المدة</h3>
 <p>لا تكتب "أسبوعين". اكتب: <code>المدة: 12 يوم عمل من تاريخ استلام المقدمة واستلام المحتوى كاملًا.</code> الجزء الثاني من الجملة مهم: مدة تبدأ من يوم استلام المحتوى، لا من يوم الاتفاق.</p>
@@ -91,12 +101,12 @@ code{background:#eef1f5;padding:2px 6px;border-radius:4px;font-size:16px}
 <p>سطران في آخر الصفحة: <code>بالموافقة على هذا العرض، يُعد الطرفان موافقين على نطاق العمل والمدة وطريقة الدفع أعلاه.</code> ثم مكان للاسم والتاريخ. العرض الذي لا يحتاج توقيعًا يبقى اقتراحًا في محادثة.</p>
 
 <h2>مثال: كيف يبدو البند الواحد ضعيفًا وقويًا</h2>
-<table>
+<div class="tablewrap"><table>
 <tr><th>ضعيف</th><th>قوي</th></tr>
 <tr><td>تصميم هوية بصرية</td><td>شعار بنسختين (أفقية ومربعة)، ملفات مفتوحة، ودليل استخدام من صفحتين</td></tr>
 <tr><td>تحسين الموقع</td><td>تسريع تحميل الصفحة الرئيسية إلى أقل من ثانيتين، وربط الموقع بأداة التحليل</td></tr>
 <tr><td>متابعة شهرية</td><td>أربع ساعات شهريًا: مراجعة المحتوى، تحديث الصفحة، تقرير من صفحة واحدة</td></tr>
-</table>
+</table></div>
 
 <h2>خمسة أخطاء تُفقدك العرض</h2>
 <ol>

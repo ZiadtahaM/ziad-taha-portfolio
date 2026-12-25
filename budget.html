@@ -42,6 +42,11 @@ html,body{max-width:100%}
 td[dir="ltr"]{unicode-bidi:isolate}
 
 .tablewrap.wide table{min-width:600px}
+
+.tablewrap{position:relative}
+.tablewrap::before,.tablewrap::after{content:"";position:absolute;top:0;bottom:0;width:26px;pointer-events:none;z-index:1}
+.tablewrap::before{right:0;background:linear-gradient(to left,rgba(255,255,255,.96),rgba(255,255,255,0))}
+.tablewrap::after{left:0;background:linear-gradient(to right,rgba(255,255,255,.96),rgba(255,255,255,0))}
 </style>
 </head>
 <body>
@@ -62,7 +67,7 @@ td[dir="ltr"]{unicode-bidi:isolate}
 <tr><td>كهرباء ومياه وغاز</td><td dir="ltr">900</td><td dir="ltr">1,150</td><td dir="ltr">-250</td><td>الشهر أطول</td></tr>
 <tr><td>سوبر ماركت</td><td dir="ltr">5,000</td><td dir="ltr">5,800</td><td dir="ltr">-800</td><td>زيارات أكتر</td></tr>
 <tr><td>مواصلات</td><td dir="ltr">1,200</td><td dir="ltr">1,100</td><td dir="ltr">+100</td><td></td></tr>
-</table></div><p class="hint">لو الجدول مش ظاهر بالكامل على الموبايل، اسحبه أفقيًا.</p>
+</table></div><p class="hint">إذا لم يظهر الجدول بالكامل على الهاتف، يمكن سحبه أفقيًا.</p>
 <p>الفرق هو أهم عمود في الجدول. الميزانية ليست قائمة مصاريف، بل قائمة فروق: أين ذهب ما لم تخطط له.</p>
 
 <h2>المعادلات الجاهزة</h2>
@@ -98,7 +103,7 @@ td[dir="ltr"]{unicode-bidi:isolate}
 <tr><td>أقساط</td><td dir="ltr">2,000</td><td dir="ltr">2,000</td><td dir="ltr">0</td></tr>
 <tr><td>طوارئ</td><td dir="ltr">700</td><td dir="ltr">300</td><td dir="ltr">+400</td></tr>
 <tr><td>متفرقات</td><td dir="ltr">1,500</td><td dir="ltr">1,900</td><td dir="ltr">-400</td></tr>
-<tr><td><strong>الإجمالي</strong></td><td><strong>16,400</strong></td><td><strong>17,350</strong></td><td><strong>-950</strong></td></tr>
+<tr><td><strong>الإجمالي</strong></td><td dir="ltr"><strong>16,400</strong></td><td dir="ltr"><strong>17,350</strong></td><td dir="ltr"><strong>-950</strong></td></tr>
 </table></div>
 <p>قراءة الجدول: الدخل 18,000، المصروف 17,350، الباقي 650. الفرق السالب كله جاء من بندين فقط: الكهرباء والسوبر ماركت. هذه هي الفائدة الحقيقية، أن تعرف أين ذهب الفرق بدل أن تشعر به فقط.</p>
 

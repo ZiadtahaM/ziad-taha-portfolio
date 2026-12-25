@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ميزانية شهرية اكسل — جدول جاهز بالمعادلات وبند كل مصروف</title>
+<meta name="description" content="كيف تعمل ميزانية شهرية على إكسل: الأعمدة الخمسة، المعادلات الجاهزة، بنود واقعية للبيت المصري، مثال شهر كامل بالأرقام، وخطأ واحد يُفشل معظم الميزانيات. تنزيل مباشر مجاني.">
+<link rel="canonical" href="https://ziadtaham.github.io/ziad-taha-portfolio/budget.html">
+<style>
+:root{--ink:#16181d;--muted:#5b6472;--line:#e3e6ec;--bg:#ffffff;--soft:#f6f7f9;--accent:#0f766e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",system-ui,-apple-system,sans-serif;font-size:18px;line-height:1.95}
+header{background:#101318;color:#fff;padding:28px 20px}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+header a{color:#c8f3ee;text-decoration:none;font-size:15px}
+h1{font-size:32px;line-height:1.5;margin:28px 0 8px}
+.lead{color:var(--muted);font-size:19px;margin:0 0 28px}
+h2{font-size:24px;margin:38px 0 12px;line-height:1.6}
+h3{font-size:19px;margin:24px 0 8px}
+p{margin:0 0 14px}
+ul,ol{margin:0 0 16px;padding-inline-start:22px}
+li{margin-bottom:8px}
+.box{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:22px 0}
+.box h3{margin-top:0}
+table{width:100%;border-collapse:collapse;margin:18px 0;font-size:16px}
+th,td{border:1px solid var(--line);padding:10px 12px;text-align:right;vertical-align:top}
+th{background:var(--soft);font-weight:600}
+.cta{display:block;background:var(--accent);color:#fff;text-decoration:none;text-align:center;padding:16px 20px;border-radius:10px;font-weight:700;margin:26px 0 10px}
+.small{font-size:15px;color:var(--muted)}
+nav.more{margin:44px 0 0;border-top:1px solid var(--line);padding-top:22px}
+nav.more h2{font-size:19px;margin:0 0 10px}
+nav.more a{color:var(--accent)}
+footer{margin:50px 0 0;padding:26px 20px;background:var(--soft);border-top:1px solid var(--line);font-size:15px;color:var(--muted)}
+code{background:#eef1f5;padding:2px 6px;border-radius:4px;font-size:16px;direction:ltr;display:inline-block}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a href="https://ziadtaham.github.io/ziad-taha-portfolio/">زياد طه</a></div></header>
+<main class="wrap">
+<h1>ميزانية شهرية على إكسل: الجدول الذي تستخدمه فعلًا</h1>
+<p class="lead">معظم الميزانيات لا تفشل لأن الأرقام صعبة، بل لأنها تحتاج تسجيلًا يوميًا لا يفعله أحد. هذا الشرح يعطيك جدولًا من خمسة أعمدة فقط، معادلاته جاهزة، وبنودًا مكتوبة بأسماء المصاريف الحقيقية في البيت المصري، ومثال شهر كامل بالأرقام.</p>
+
+<h2>لماذا تفشل الميزانية الأولى</h2>
+<p>الجدول الذي فيه 40 بندًا يُملأ في أول أسبوع ثم يُترك. ابدأ بـ 8 بنود كبيرة، والباقي بند واحد اسمه "متفرقات". الهدف في الشهر الأول ليس الدقة، بل أن تُكمل الشهر.</p>
+
+<h2>الجدول: خمسة أعمدة فقط</h2>
+<table>
+<tr><th>البند</th><th>المخطط</th><th>الفعلي</th><th>الفرق</th><th>ملاحظة</th></tr>
+<tr><td>إيجار</td><td>4,500</td><td>4,500</td><td>0</td><td></td></tr>
+<tr><td>كهرباء ومياه وغاز</td><td>900</td><td>1,150</td><td>-250</td><td>الشهر أطول</td></tr>
+<tr><td>سوبر ماركت</td><td>5,000</td><td>5,800</td><td>-800</td><td>زيارات أكتر</td></tr>
+<tr><td>مواصلات</td><td>1,200</td><td>1,100</td><td>+100</td><td></td></tr>
+</table>
+<p>الفرق هو أهم عمود في الجدول. الميزانية ليست قائمة مصاريف، بل قائمة فروق: أين ذهب ما لم تخطط له.</p>
+
+<h2>المعادلات الجاهزة</h2>
+<p>افترض أن الأعمدة هي: A البند، B المخطط، C الفعلي، D الفرق، E ملاحظة. الصفوف من 2 إلى 12.</p>
+<div class="box">
+<h3>الفرق لكل بند</h3>
+<p><code>=B2-C2</code> ويُنسخ لبقية الصفوف. الرقم السالب يعني أنك صرفت أكثر من المخطط.</p>
+<h3>الإجمالي</h3>
+<p><code>=SUM(B2:B12)</code> للمخطط، و<code>=SUM(C2:C12)</code> للفعلي، والفرق <code>=SUM(D2:D12)</code>.</p>
+<h3>تحذير عند التجاوز</h3>
+<p><code>=IF(C2&gt;B2;"تجاوز";"")</code> يكتب كلمة تجاوز بجانب البند الذي خرج عن المخطط، ويسهل عليك أن تراه في منتصف الشهر لا في آخره.</p>
+<h3>نسبة المصروف من الدخل</h3>
+<p><code>=SUM(C2:C12)/الدخل</code> في خلية منفصلة، منسقة كنسبة مئوية. لو تجاوزت 100% فالمشكلة ليست في البنود، بل في الدخل أو في بند واحد كبير.</p>
+</div>
+
+<h2>البنود الواقعية</h2>
+<ul>
+<li><strong>ثابتة:</strong> إيجار، أقساط، إنترنت، اشتراكات، مدرسة أو جامعة.</li>
+<li><strong>متغيرة كل شهر:</strong> كهرباء، مياه، غاز، سوبر ماركت، مواصلات، موبايل.</li>
+<li><strong>موسمية:</strong> ملابس، أعياد، صيانة، تامينات سنوية. اجمع لها مبلغًا شهريًا صغيرًا بدلًا من مفاجأة.</li>
+<li><strong>طوارئ:</strong> بند صغير كل شهر، لا يُستخدم إلا في المصاريف غير المتوقعة.</li>
+<li><strong>متفرقات:</strong> بند واحد يجمع كل ما لا تريد تفصيله. المهم ألا يكون مفتوحًا.</li>
+</ul>
+
+<h2>مثال شهر كامل</h2>
+<table>
+<tr><th>البند</th><th>المخطط</th><th>الفعلي</th><th>الفرق</th></tr>
+<tr><td>إيجار</td><td>4,500</td><td>4,500</td><td>0</td></tr>
+<tr><td>كهرباء ومياه وغاز</td><td>900</td><td>1,150</td><td>-250</td></tr>
+<tr><td>سوبر ماركت</td><td>5,000</td><td>5,800</td><td>-800</td></tr>
+<tr><td>مواصلات</td><td>1,200</td><td>1,100</td><td>+100</td></tr>
+<tr><td>إنترنت وموبايل</td><td>600</td><td>600</td><td>0</td></tr>
+<tr><td>أقساط</td><td>2,000</td><td>2,000</td><td>0</td></tr>
+<tr><td>طوارئ</td><td>700</td><td>300</td><td>+400</td></tr>
+<tr><td>متفرقات</td><td>1,500</td><td>1,900</td><td>-400</td></tr>
+<tr><td><strong>الإجمالي</strong></td><td><strong>16,400</strong></td><td><strong>17,350</strong></td><td><strong>-950</strong></td></tr>
+</table>
+<p>قراءة الجدول: الدخل 18,000، المصروف 17,350، الباقي 650. الفرق السالب كله جاء من بندين فقط: الكهرباء والسوبر ماركت. هذه هي الفائدة الحقيقية، أن تعرف أين ذهب الفرق بدل أن تشعر به فقط.</p>
+
+<h2>الخطأ الذي يُفشل معظم الميزانيات</h2>
+<p>تسجيل المصاريف آخر الشهر من الذاكرة. الذاكرة تُسقط الصغائر، وهي التي تصنع الفرق. الحل عملي: صف واحد يُكتب في نفس اليوم، ولو مرة واحدة كل ثلاثة أيام. لو تأخرت أسبوعًا، لن تكتبها أبدًا.</p>
+<p>وحيلة ثانية: لا تحاول تتبع كل جنيه. الميزانية أداة قرار، لا محاكمة. الهدف أن تعرف في منتصف الشهر أنك صرفت 80% من ميزانية السوبر ماركت، فتقرر قبل نهاية الشهر لا بعده.</p>
+
+<h2>حمّل الجدول</h2>
+<p>صفحة كاملة من مخطط الميزانية جاهزة للطباعة أو للفتح على إكسل، فيها الأعمدة والمعادلات أعلاه:</p>
+<a class="cta" href="https://ziadtaha.gumroad.com/l/free-budget-planner-preview">تنزيل نموذج الميزانية مجانًا</a>
+<p class="small">ولمن يريد النسخة الكاملة: مخطط شهري لكل شهر، ولوحة مصاريف، ونسخ متعددة، في <a href="https://ziadtaha.gumroad.com/l/uhkxqc">Money Made Simple — مخطط الميزانية</a>.</p>
+
+<nav class="more">
+<h2>صفحات أخرى قد تحتاجها</h2>
+<ul>
+<li><a href="proposal.html">قالب عرض سعر جاهز: الأجزاء السبعة</a></li>
+<li><a href="ramadan.html">خطة رمضان: أربعة أسابيع مرتبة</a></li>
+<li><a href="cv.html">نموذج سيرة ذاتية جاهز بالعربي</a></li>
+<li><a href="excel.html">أدوات إكسل للمحلات: المخزون والكاش</a></li>
+</ul>
+</nav>
+</main>
+<footer><div class="wrap">زياد طه — قوالب وأدوات عربية جاهزة. <a href="https://ziadtaha.gumroad.com/">كل المنتجات</a></div></footer>
+</body>
+</html>

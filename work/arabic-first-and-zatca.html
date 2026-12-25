@@ -88,8 +88,8 @@ figure.mobile{max-width:330px}
 <p class="k">For sale as a fixed-price build</p>
 <p><span class="amt" data-price>&mdash;</span> <span class="terms">one-off setup, plus <span class="mo" data-price-mo></span> for the hosted bridge and its updates</span></p>
 <ul><li>The bridge that takes Salla orders and produces ZATCA Phase 2 invoices: signed, QR-coded, cleared or reported.</li><li>Set up against your Salla store and your ZATCA account, with the onboarding and compliance steps run once with you.</li><li>The audit trail and retries, and the notes for what the bridge does not do yet - the B2C signed-properties case is still open, and the page says so.</li></ul>
-<p><a class="btn" href="mailto:ziad.taha3456@gmail.com?subject=ZATCA%20bridge%20-%20fixed%20price">Start it &mdash; email me</a><a class="btn2" href="" target="_blank" rel="noopener">Open the live build</a></p>
-<p class="fine">Setup is fixed. The monthly figure covers hosting and updates, not new scope.</p>
+<p><a class="btn" href="mailto:ziad.taha3456@gmail.com?subject=ZATCA%20bridge%20-%20fixed%20price">Start it &mdash; email me</a><a class="btn2" href="https://ziadtaham.github.io/zatca-salla-bridge/" target="_blank" rel="noopener">Open the bridge page</a></p>
+<p><b>Source code is not included at this price.</b> You get the bridge set up on your Salla store and your ZATCA account, the configuration notes, and the scope in writing.</p><p class="fine">Setup is fixed. The monthly figure covers hosting and updates, not new scope.</p>
 </section><img class="work-shot" src="../img/zatca_01_home.png" alt="ZATCA Phase 2 e-invoicing bridge for Salla" loading="lazy"><p class="work-cap">ZATCA Phase 2 e-invoicing bridge for Salla, the live build.</p>
 <h2>The problem</h2>
 <p>A storefront for a Saudi brand cannot be an English site with an Arabic translation bolted on. Direction changes where a badge sits, how a filter row wraps, how a price and a unit sit next to each other, and how a table of nutrients reads. Separately, a merchant selling business-to-business has to issue invoices that satisfy ZATCA Phase 2: a cryptographic stamp, an unbroken hash chain, a QR code carrying nine specific tags, and a submission to the tax authority that must be cleared or reported.</p>
@@ -100,6 +100,14 @@ figure.mobile{max-width:330px}
 <li>Drove the catalogue, the filters and the product pages from one data source, so a price and an availability state are not written twice.</li>
 <li>Built the pre-launch reservation flow on the same data the rest of the site reads, and a cookie step that lets a visitor accept everything or only what is required.</li>
 </ul>
+<section class="buy" id="buy-storefront">
+<p class="k">The storefront, for sale as a fixed-price build</p>
+<p><span class="amt" data-price-sf>&mdash;</span> <span class="terms">one-off, agreed in writing before work starts</span></p>
+<ul><li>A storefront built the same way: home, shop and pre-launch pages, server-side generated, with the catalogue, the filters and the product pages driven from one data source.</li><li>Arabic first in the components rather than a mirrored English site, with the English switch working beside it.</li><li>Deployed on your own account with the configuration notes and the deploy settings it needs.</li></ul>
+<p><a class="btn" href="mailto:ziad.taha3456@gmail.com?subject=Salla%20storefront%20-%20fixed%20price">Start it &mdash; email me</a><a class="btn2" href="https://akasiagum.com" target="_blank" rel="noopener">Open the reference store</a></p>
+<p><b>Source code is not included at this price.</b> You get the storefront built and deployed on your own account, the configuration notes, and the scope in writing.</p>
+<p class="fine">The store above is a client build, shown as the reference. Scope is agreed in writing before any work starts.</p>
+</section>
 <h2>What I did, part two: the invoice bridge</h2>
 <ul>
 <li>Builds a UBL 2.1 invoice from a Salla order and signs it with a single-pass XAdES-BES signature.</li>
@@ -113,7 +121,7 @@ figure.mobile{max-width:330px}
 <div class=note><b>Limits, stated plainly.</b> The bridge has never been tested against production Fatoora or with a real taxpayer&rsquo;s credentials, and nothing here is a certification claim. Server-side generation covers three routes of the storefront, not the whole site.</div></article><aside class=card><h3>Case study</h3><p class=who>Ziad Taha &middot; 2026</p><dl><dt>Stack</dt><dd class=stack><span>Angular 20</span><span>RTL-first</span><span>Server-side generated</span><span>Node and TypeScript</span><span>PostgreSQL</span></dd></dl><div class=links><a href="client-storefront.html">The storefront case study</a><a href="../projects/zatca-salla-bridge.html">The bridge, in detail</a><a href="https://github.com/ZiadtahaM/zatca-salla-bridge" target=_blank rel=noopener>Bridge source</a></div></aside></div><div class=pager><a href="open-source-record.html"><span>Previous</span>44 merges in repositories I do not own</a><a href="client-storefront-arabic.html" style="text-align:right"><span>Next</span>A client storefront: the client store</a></div></div><script>
 /* THE PRICE. One line on this page takes the number: set AMT (and, where a page has one, MO). Nothing else
    needs editing - every place the price appears reads from here. Leave it empty and the page shows a dash. */
-var AMT = "", CUR = "SAR", MO = "", MO_SUFFIX = "a month";
+var AMT = "7,500", CUR = "SAR", MO = "500", MO_SUFFIX = "a month";
 (function(){
   var a = AMT ? (CUR + " " + AMT) : (CUR + " \u2014");
   var m = MO_SUFFIX ? (CUR + " " + (MO || "\u2014") + " " + MO_SUFFIX) : "";
@@ -122,5 +130,13 @@ var AMT = "", CUR = "SAR", MO = "", MO_SUFFIX = "a month";
   document.querySelectorAll("[data-price-line]").forEach(function(e){
     e.textContent = a + (m ? " + " + m : "");
   });
+})();
+</script>
+<script>
+/* THE STOREFRONT PRICE. One line, same rule as the bridge price above. */
+var SF_AMT = "9,000", SF_CUR = "SAR";
+(function(){
+  var s = SF_AMT ? (SF_CUR + " " + SF_AMT) : (SF_CUR + " \u2014");
+  document.querySelectorAll("[data-price-sf]").forEach(function(e){ e.textContent = s; });
 })();
 </script></body></html>

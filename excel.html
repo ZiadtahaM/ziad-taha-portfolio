@@ -32,6 +32,14 @@ nav.more h2{font-size:19px;margin:0 0 10px}
 nav.more a{color:var(--accent)}
 footer{margin:50px 0 0;padding:26px 20px;background:var(--soft);border-top:1px solid var(--line);font-size:15px;color:var(--muted)}
 code{background:#eef1f5;padding:2px 6px;border-radius:4px;font-size:16px;direction:ltr;display:inline-block}
+
+.tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:18px 0;border-radius:8px}
+.tablewrap table{margin:0}
+.tablewrap::-webkit-scrollbar{height:8px}
+.tablewrap::-webkit-scrollbar-thumb{background:#c9cfd8;border-radius:4px}
+.hint{font-size:14px;color:var(--muted);margin:-6px 0 20px}
+html,body{max-width:100%}
+td[dir="ltr"]{unicode-bidi:isolate}
 </style>
 </head>
 <body>
@@ -39,12 +47,14 @@ code{background:#eef1f5;padding:2px 6px;border-radius:4px;font-size:16px;directi
 <main class="wrap">
 <h1>أدوات إكسل للمحلات الصغيرة: الأربعة أرقام التي تحمي المحل</h1>
 <p class="lead">صاحب المحل لا يحتاج برنامجًا كبيرًا، بل أربعة أرقام صحيحة: كم بضاعة عندي، كم بعت اليوم، كم فاتورة لم تُحصّل، وكم صرفت. الأربعة يمكن أن تعيش في ملف إكسل واحد. هذا الشرح يبني ورقة المخزون بالمعادلات، ويشرح مطابقة الكاش آخر اليوم، وهو الفحص الذي يكشف أغلب الخسائر قبل أن تكبر.</p>
+<a class="cta top" href="https://ziadtaha.gumroad.com/l/free-excel-toolkit-preview">تحميل نموذج أدوات المحل مجانًا</a>
+
 
 <h2>لماذا تبدأ بالمخزون</h2>
 <p>لأن الخسارة الحقيقية في المحل لا تكون في المبيعات، بل في البضاعة: صنف ناقص لا يعرفه أحد، وصنف راكد دفع فيه فلوسه وجلس شهورًا. ورقة مخزون واحدة تُظهر الاثنين في سطر واحد.</p>
 
 <h2>ورقة المخزون: الأعمدة</h2>
-<table>
+<div class="tablewrap"><table>
 <tr><th>العمود</th><th>ما يُكتب فيه</th></tr>
 <tr><td>كود الصنف</td><td>رقم أو حروف ثابتة لا تتغير</td></tr>
 <tr><td>اسم الصنف</td><td>الاسم كما ينطقه العامل، لا كما في الفاتورة</td></tr>
@@ -56,7 +66,7 @@ code{background:#eef1f5;padding:2px 6px;border-radius:4px;font-size:16px;directi
 <tr><td>المتاح</td><td>معادلة، لا تُكتب بيد</td></tr>
 <tr><td>حد إعادة الطلب</td><td>الرقم الذي تحته تطلب من جديد</td></tr>
 <tr><td>الحالة</td><td>معادلة تكتب: اطلب / كافي</td></tr>
-</table>
+</table></div>
 
 <h2>المعادلات</h2>
 <div class="box">
@@ -71,12 +81,12 @@ code{background:#eef1f5;padding:2px 6px;border-radius:4px;font-size:16px;directi
 </div>
 
 <h2>مثال بالأرقام</h2>
-<table>
+<div class="tablewrap"><table>
 <tr><th>الصنف</th><th>الوارد</th><th>المنصرف</th><th>المتاح</th><th>حد الطلب</th><th>الحالة</th></tr>
-<tr><td>شامبو 400 مل</td><td>24</td><td>19</td><td>5</td><td>6</td><td>اطلب</td></tr>
-<tr><td>معجون أسنان</td><td>30</td><td>12</td><td>18</td><td>10</td><td>كافي</td></tr>
-<tr><td>صابون</td><td>50</td><td>47</td><td>3</td><td>12</td><td>اطلب</td></tr>
-</table>
+<tr><td>شامبو 400 مل</td><td dir="ltr">24</td><td dir="ltr">19</td><td dir="ltr">5</td><td dir="ltr">6</td><td>اطلب</td></tr>
+<tr><td>معجون أسنان</td><td dir="ltr">30</td><td dir="ltr">12</td><td dir="ltr">18</td><td dir="ltr">10</td><td>كافي</td></tr>
+<tr><td>صابون</td><td dir="ltr">50</td><td dir="ltr">47</td><td dir="ltr">3</td><td dir="ltr">12</td><td>اطلب</td></tr>
+</table></div><p class="hint">لو الجدول مش ظاهر بالكامل على الموبايل، اسحبه أفقيًا.</p>
 <p>في هذا المثال ثلاثة أصناف فقط، وواحد منها راكد (المعجون: 18 قطعة متاحة) واثنان يحتاجان طلبًا. لو كانت الورقة 200 صنف، لعرفت في ثانية أين تضع فلوس الطلب القادم.</p>
 
 <h2>مطابقة الكاش آخر اليوم</h2>

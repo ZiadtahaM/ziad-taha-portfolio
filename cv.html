@@ -31,6 +31,14 @@ nav.more{margin:44px 0 0;border-top:1px solid var(--line);padding-top:22px}
 nav.more h2{font-size:19px;margin:0 0 10px}
 nav.more a{color:var(--accent)}
 footer{margin:50px 0 0;padding:26px 20px;background:var(--soft);border-top:1px solid var(--line);font-size:15px;color:var(--muted)}
+
+.tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:18px 0;border-radius:8px}
+.tablewrap table{margin:0}
+.tablewrap::-webkit-scrollbar{height:8px}
+.tablewrap::-webkit-scrollbar-thumb{background:#c9cfd8;border-radius:4px}
+.hint{font-size:14px;color:var(--muted);margin:-6px 0 20px}
+html,body{max-width:100%}
+td[dir="ltr"]{unicode-bidi:isolate}
 </style>
 </head>
 <body>
@@ -38,6 +46,8 @@ footer{margin:50px 0 0;padding:26px 20px;background:var(--soft);border-top:1px s
 <main class="wrap">
 <h1>نموذج سيرة ذاتية جاهز بالعربي: ما يُقرأ في أول عشر ثوانٍ</h1>
 <p class="lead">المسؤول عن التوظيف لا يقرأ السيرة، بل يمسحها. يسأل ثلاثة أسئلة في ثوانٍ: ما وظيفته؟ أين عمل؟ وهل فعل شيئًا يمكن قياسه؟ إن لم يجد الإجابات في الصفحة الأولى، انتقل إلى غيرك. هذا الشرح يعطيك ترتيب الأقسام، وما تكتبه في كل قسم، وطريقة تحويل الجمل العامة إلى إنجاز.</p>
+<a class="cta top" href="https://ziadtaha.gumroad.com/l/free-job-application-kit-preview">تحميل نموذج السيرة مجانًا</a>
+
 
 <h2>ترتيب الأقسام</h2>
 <ol>
@@ -57,12 +67,12 @@ footer{margin:50px 0 0;padding:26px 20px;background:var(--soft);border-top:1px s
 
 <h3>الخبرة</h3>
 <p>لكل وظيفة: المسمى، اسم الشركة، المدينة، ومن إلى. ثم ثلاث نقاط، كل نقطة تبدأ بفعل وتنتهي بنتيجة. لا تكتب المهام اليومية، اكتب ما تغير بسببك.</p>
-<table>
+<div class="tablewrap"><table>
 <tr><th>ضعيف</th><th>قوي</th></tr>
 <tr><td>مسؤول عن متابعة العملاء</td><td>تابعت 120 عميلًا شهريًا، وقللت الشكاوى المتكررة من 18 إلى 6 خلال ثلاثة أشهر</td></tr>
 <tr><td>العمل على برامج المحاسبة</td><td>أدخلت نظام محاسبة على 4 فروع، وأغلقت الحسابات الشهرية في 3 أيام بدل 9</td></tr>
 <tr><td>المساعدة في التسويق</td><td>أدرت 3 حملات إعلانية بميزانية 25 ألف جنيه، بمتوسط تكلفة رسالة 4 جنيهات</td></tr>
-</table>
+</table></div>
 
 <h3>المهارات</h3>
 <p>اكتب أسماء الأدوات كما هي، لا وصفًا لها: Excel، Power BI، Odoo، Figma. وضع مستوى الصدق: مبتدئ، متوسط، متقدم. المبالغة في المستوى تُكتشف في أول أسبوع عمل.</p>

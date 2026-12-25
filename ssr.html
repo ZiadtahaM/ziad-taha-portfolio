@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ليه SSR لمتجر عربي: القرار قبل الكود</title>
+<meta name="description" content="ليه SSR لمتجر عربي: اللي بيشوفه جوجل، والموبايل على شبكة بطيئة، ومعاينة واتساب، وسعر ما يترمش قبل ما الصفحة تحمّل. مع اختبار في خمس دقايق وامتى SSR مش الحل.">
+<link rel="canonical" href="https://ziadtaham.github.io/ziad-taha-portfolio/ssr.html">
+<style>
+:root{--ink:#16181d;--muted:#5b6472;--line:#e3e6ec;--bg:#ffffff;--soft:#f6f7f9;--accent:#0f766e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",system-ui,-apple-system,sans-serif;font-size:18px;line-height:1.95}
+header{background:#101318;color:#fff;padding:28px 20px}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+header a{color:#c8f3ee;text-decoration:none;font-size:15px}
+h1{font-size:32px;line-height:1.5;margin:28px 0 8px}
+.lead{color:var(--muted);font-size:19px;margin:0 0 28px}
+h2{font-size:24px;margin:38px 0 12px;line-height:1.6}
+h3{font-size:19px;margin:24px 0 8px}
+p{margin:0 0 14px}
+ul,ol{margin:0 0 16px;padding-inline-start:22px}
+li{margin-bottom:10px}
+.box{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:22px 0}
+.box h3{margin-top:0}
+table{width:100%;border-collapse:collapse;margin:18px 0;font-size:16px}
+th,td{border:1px solid var(--line);padding:10px 12px;text-align:right;vertical-align:top}
+th{background:var(--soft);font-weight:600}
+.cta{display:block;background:var(--accent);color:#fff;text-decoration:none;text-align:center;padding:16px 20px;border-radius:10px;font-weight:700;margin:26px 0 10px}
+.small{font-size:15px;color:var(--muted)}
+nav.more{margin:44px 0 0;border-top:1px solid var(--line);padding-top:22px}
+nav.more h2{font-size:19px;margin:0 0 10px}
+nav.more a{color:var(--accent)}
+footer{margin:50px 0 0;padding:26px 20px;background:var(--soft);border-top:1px solid var(--line);font-size:15px;color:var(--muted)}
+.tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:18px 0;border-radius:8px}
+.tablewrap table{margin:0}
+.tablewrap::-webkit-scrollbar{height:8px}
+.tablewrap::-webkit-scrollbar-thumb{background:#c9cfd8;border-radius:4px}
+.hint{font-size:14px;color:var(--muted);margin:-6px 0 20px}
+html,body{max-width:100%}
+td[dir="ltr"]{unicode-bidi:isolate}
+.num{list-style:none;padding-inline-start:0;margin:0 0 16px}
+.num li{margin-bottom:10px}
+.num strong:first-child{color:var(--accent)}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a href="https://ziadtaham.github.io/ziad-taha-portfolio/">زياد طه</a></div></header>
+<h1>ليه SSR لمتجر عربي: القرار قبل الكود</h1>
+<p class="lead">السؤال مش "SSR ولا CSR" كأنها اختيار ذوق. السؤال: لما عميل يفتح رابط منتج على موبايل بشبكة بطيئة، مين اللي بيشوف إيه وإمتى؟ جوجل بيشوف إيه؟ ولما يبعت الرابط على واتساب، اللي قدامه بيشوف إيه؟ في متجر عربي الإجابات دي هي الفرق بين زائر بيشتري وزائر بيقفل الصفحة قبل ما يشوف السعر.</p>
+<a class="cta top" href="https://ziadtaha.gumroad.com/l/hnalzk">شوف الدفعة الأولى من كورس المتجر العربي</a>
+
+<p>المتجر العربي بيتبني على نفس الأدوات اللي بيتبني بيها أي متجر: Node وAngular وPostgreSQL. الفرق إن الزائر بتاعه غالبًا على أندرويد متوسط، وشبكة مش ثابتة، والرابط بيتبعت على واتساب أكتر ما بيتبعت على أي حاجة تانية. الأربع نقط اللي تحت هي اللي بتفرق، وكل واحدة ليها اختبار تعمله بنفسك في دقيقة.</p>
+
+<h2>١. اللي بيشوفه جوجل</h2>
+<p>لو الصفحة بتتبني في المتصفح (CSR)، اللي بيوصل لجوجل في الأول هو هيكل فاضي وشوية ملفات JavaScript، والمحتوى بيظهر بعد التنفيذ. جوجل بيستنى وينفّذ، بس مش دائمًا بنفس الترتيب ولا بنفس الوقت، خصوصًا في صفحات كتير وأسماء منتجات عربية. لما الصفحة تتبني على السيرفر (SSR)، اسم المنتج والسعر والوصف بيوصلوا في نفس الرد.</p>
+<p><strong>الاختبار:</strong> افتح صفحة منتج واعمل View Source. لو مالقيتش اسم المنتج والسعر في الكود اللي ظهر، يبقى المحتوى مش في الرد الأول.</p>
+
+<h2>٢. الموبايل على شبكة بطيئة</h2>
+<p>في CSR الزائر بيستنى: تحميل الـ JavaScript، تنفيذ التطبيق، طلب بيانات المنتج، وبعدين الرسم. أربع رحلات قبل أول سعر يشوفه. في SSR أول رد فيه HTML جاهز، فالصفحة بتترسم قبل ما الـ JavaScript تخلص، والتفاعل بيجي بعدها (hydration).</p>
+<p>في متجر عربي الحكاية بتزيد حاجة: الخطوط العربية. خط عربي واحد تقيل بيضيف وزن كبير على أول تحميل، ولو مستني الـ JavaScript كمان، الوقت بيتضاعف.</p>
+<p><strong>الاختبار:</strong> حدّد الشبكة على Slow 3G في أدوات المتصفح واعمل تحديث. شوف إمتى ظهر أول سعر.</p>
+
+<h2>٣. معاينة واتساب</h2>
+<p>ده أكتر بند بيتنسى وأكتر واحد بيأثر. لما حد يبعت رابط منتج على واتساب، واتساب بيقرا الصفحة ويطلع عنوان وصورة ووصف. لو الصفحة CSR، واتساب غالبًا مش بينفّذ الـ JavaScript، فبيطلع رابط بلا صورة أو بعنوان عام. في SSR الصورة والعنوان والسعر موجودين في الرد، فالمعاينة تطلع صح من أول مرة.</p>
+<p><strong>الاختبار:</strong> ابعت رابط منتج لنفسك على واتساب وشوف المعاينة. لو مفيش صورة ولا سعر، المشكلة في الرد الأول مش في الصورة.</p>
+
+<h2>٤. السعر ما يترمش</h2>
+<p>أخطر لحظة في متجر SSR هي الـ hydration: السيرفر رسم الصفحة بسعر، وبعدين التطبيق في المتصفح بيجيب بيانات تانية ويرسم تاني. لو الاتنين مش متطابقين، السعر بيتغير قدام العميل، أو بيظهر وميض، أو السلة بتتفضى. في RTL الزيادة إن أي اختلاف في الهيكل بيلخبط الاتجاه كله، فالصفحة بتترمش من اليمين للشمال تاني.</p>
+<p><strong>الإصلاح:</strong> نفس مصدر البيانات للسيرفر والمتصفح، ونفس التنسيق للأرقام والعملة في الاتنين، وممنوع أي قيمة عشوائية أو وقت بيتغير في الرسم الأول.</p>
+
+<h2>امتى SSR مش الحل</h2>
+<ul>
+<li>لوحة تحكم المتجر نفسه: مش محتاجة فهرسة ولا معاينة، وCSR أخف وأسرع في التطوير.</li>
+<li>كتالوج صغير جدًا ونادر التغيير: التوليد الثابت (SSG) أبسط من سيرفر بيرسم كل طلب.</li>
+<li>لو الفريق مش قادر يضمن تطابق البيانات، SSR هيزود مشاكل بدل ما يحلها. الأولوية إن السعر يبقى صح، بعدين إنه يبقى سريع.</li>
+</ul>
+
+<div class="box">
+<h3>اختبار في خمس دقايق</h3>
+<ul class="num">
+<li><strong>١.</strong> افتح View Source على صفحة منتج: هل الاسم والسعر موجودين؟</li>
+<li><strong>٢.</strong> ابعت الرابط على واتساب: هل المعاينة فيها صورة وسعر؟</li>
+<li><strong>٣.</strong> جرّب على Slow 3G وشوف إمتى ظهر أول سعر.</li>
+<li><strong>٤.</strong> افتح الكونسول: فيه تحذير hydration؟</li>
+<li><strong>٥.</strong> غيّر السعر من لوحة التحكم وحدّث الصفحة: هل ظهر الجديد من أول رسم؟</li>
+</ul>
+<p class="small">خمسة اختبارات، وكل واحد ليها إصلاح في مكان محدد.</p>
+</div>
+
+<h2>الدفعة الأولى من كورس المتجر العربي</h2>
+<p>الدرس الخامس من الدفعة مخصص للسؤال ده: ليه SSR لمتجر عربي، بإثبات من متجر شغّال مش من شريحة عرض. الدفعة ست دروس (15:00): عشرين نقطة RTL، وSSR، والمنتجات والمتغيرات والمخزون والفواتير، وإزاي تشتغل معايا على مشروعك. وهي جوه كورس الباك إند بالمصري — عشر فصول (36:05) من أول مشروع NestJS لحد النشر، ومعاها ملفات المشروع ودليل المتدرب ودليل المدرب وملف ZIP جاهز للتحميل.</p>
+<a class="cta" href="https://ziadtaha.gumroad.com/l/hnalzk">الدفعة الأولى من كورس المتجر العربي — ٩ دولار</a>
+<p class="small">مفيش شهادة، ومفيش وعد بشغل أو دخل. اللي بتاخده: فيديو، ملفات، وأدلة مكتوبة. السعر قبل الضريبة، وضريبة القيمة المضافة 14% في مصر بتتضاف عند الدفع.</p>
+
+<nav class="more">
+<h2>صفحات أخرى قد تحتاجها</h2>
+<ul>
+<li><a href="rtl.html">اللي بيتكسر في RTL: عشرين نقطة على متجر عربي</a></li>
+<li><a href="invoice.html">فاتورة على واتساب: طريقة تمنع ضياع الفلوس</a></li>
+<li><a href="excel.html">أدوات إكسل للمحلات: المخزون والكاش</a></li>
+<li><a href="budget.html">ميزانية شهرية على إكسل: الجدول والمعادلات</a></li>
+<li><a href="proposal.html">قالب عرض سعر جاهز: الأجزاء السبعة</a></li>
+<li><a href="cv.html">نموذج سيرة ذاتية جاهز بالعربي</a></li>
+</ul>
+</nav>
+</main>
+<footer><div class="wrap">زياد طه — قوالب وأدوات عربية جاهزة. <a href="https://ziadtaha.gumroad.com/">كل المنتجات</a></div></footer>
+</body>
+</html>

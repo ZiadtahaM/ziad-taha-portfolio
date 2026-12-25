@@ -69,7 +69,7 @@ var CUR = { devdesk: "US$", billing: "US$", arosa: "US$", zatca: "SAR" };
     var k = keys[i]; if(!k) return;
     var amt = card.querySelector(".amt"), mo = card.querySelector(".mo");
     if(amt) amt.textContent = PRICES[k] ? (CUR[k] + " " + PRICES[k]) : (CUR[k] + " \u2014");
-    if(mo) mo.textContent = (k === "zatca") ? ("+ " + CUR[k] + " " + (PRICES.zatcaMonthly || "\u2014") + " a month") : "";
+    if(mo) mo.textContent = (k === "zatca") ? (" + " + CUR[k] + " " + (PRICES.zatcaMonthly || "\u2014") + " a month") : "";
   });
 })();
 </script>

@@ -1,0 +1,76 @@
+<!doctype html><html lang="en"><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>Four builds, fixed prices - Ziad Taha</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1c1a17;--cream:#f7f1ea;--mute:#6f665c;--line:#e3d8c9;--acc:#b4532a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:Inter,system-ui,sans-serif;line-height:1.62;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1040px;margin:0 auto;padding:34px 22px 60px}
+h1{font-family:Fraunces,Georgia,serif;font-size:clamp(2rem,5.4vw,3.4rem);line-height:1.03;margin:14px 0 12px;letter-spacing:-.022em}
+.sub{font-size:1.1rem;color:var(--mute);max-width:720px;margin:0 0 30px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.offer{display:block;border:1px solid var(--line);background:#fff;border-radius:16px;padding:22px;text-decoration:none;color:inherit}
+.offer:hover{border-color:var(--acc)}
+.offer h2{font-family:Fraunces,Georgia,serif;font-size:1.3rem;margin:6px 0 8px;letter-spacing:-.01em}
+.offer .stack{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#8a7f70;margin:0}
+.offer .blurb{font-size:.98rem;color:#2e2a25;margin:0 0 14px}
+.offer .p{margin:0}
+.offer .amt{font-family:Fraunces,Georgia,serif;font-size:1.7rem;letter-spacing:-.02em}
+.offer .mo{font-size:.9rem;color:var(--mute);margin-left:6px}
+.offer .more{font-size:.9rem;color:var(--acc);font-weight:600;margin:12px 0 0}
+.contact{margin:34px 0 0;border-top:1px solid var(--line);padding-top:22px}
+.contact a.btn{display:inline-block;background:var(--acc);color:#fff;text-decoration:none;font-weight:600;padding:12px 20px;border-radius:999px}
+.contact p{font-size:.95rem;color:var(--mute);margin:12px 0 0}
+@media(max-width:720px){.grid{grid-template-columns:1fr}.wrap{padding:24px 18px 48px}}
+</style></head><body><div class="wrap">
+<p class="stack" style="font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:#8a7f70;margin:0">Ziad Taha &middot; four builds</p>
+<h1>Four builds I can hand over, at a fixed price</h1>
+<p class="sub">Each one runs today, and each page says what it does and what it does not. The price is one number, agreed in writing before any work starts.</p>
+<div class="grid">
+<a class="offer" href="devdesk.html">
+<p class="stack">React, TypeScript, Vite, Express</p>
+<h2>DevDesk</h2>
+<p class="blurb">A decision-first workroom for software teams: what changed, who is blocked, what needs a decision.</p>
+<p class="p"><span class="amt" data-price>&mdash;</span><span class="mo"></span></p>
+<p class="more">See the build and the price &rarr;</p>
+</a><a class="offer" href="freelancer-billing-hub.html">
+<p class="stack">React, TypeScript, TanStack Query</p>
+<h2>ProposalForge &amp; AgentLead</h2>
+<p class="blurb">Two workspaces in one app: proposals, contracts and deposits, plus property leads and deals.</p>
+<p class="p"><span class="amt" data-price>&mdash;</span><span class="mo"></span></p>
+<p class="more">See the build and the price &rarr;</p>
+</a><a class="offer" href="arosa-marketplace.html">
+<p class="stack">React, TypeScript, Recharts</p>
+<h2>Arosa Marketplace</h2>
+<p class="blurb">An Arabic furniture marketplace for brides: listings, vendor profiles, community, vendor dashboard.</p>
+<p class="p"><span class="amt" data-price>&mdash;</span><span class="mo"></span></p>
+<p class="more">See the build and the price &rarr;</p>
+</a><a class="offer" href="arabic-first-and-zatca.html">
+<p class="stack">Node, TypeScript, Express</p>
+<h2>The ZATCA bridge</h2>
+<p class="blurb">Takes Salla orders and produces ZATCA Phase 2 invoices: signed, QR-coded, cleared or reported.</p>
+<p class="p"><span class="amt" data-price>&mdash;</span><span class="mo" data-price-mo></span></p>
+<p class="more">See the build and the price &rarr;</p>
+</a>
+</div>
+<div class="contact">
+<a class="btn" href="mailto:ziad.taha3456@gmail.com?subject=One%20of%20the%20four%20builds">Email me about any of them</a>
+<p>Tell me which one and what you need it to do. I answer with a scope and a date, not a sales call.</p>
+</div>
+</div>
+<script>
+/* THE PRICES FOR THIS PAGE. One object, four numbers. Leave a value empty and that card shows a dash. */
+var PRICES = { devdesk: "", billing: "", arosa: "", zatca: "", zatcaMonthly: "" };
+var CUR = { devdesk: "US$", billing: "US$", arosa: "US$", zatca: "SAR" };
+(function(){
+  var cards = document.querySelectorAll(".offer");
+  var keys = ["devdesk","billing","arosa","zatca"];
+  cards.forEach(function(card, i){
+    var k = keys[i]; if(!k) return;
+    var amt = card.querySelector(".amt"), mo = card.querySelector(".mo");
+    if(amt) amt.textContent = PRICES[k] ? (CUR[k] + " " + PRICES[k]) : (CUR[k] + " \u2014");
+    if(mo) mo.textContent = (k === "zatca") ? ("+ " + CUR[k] + " " + (PRICES.zatcaMonthly || "\u2014") + " a month") : "";
+  });
+})();
+</script>
+</body></html>

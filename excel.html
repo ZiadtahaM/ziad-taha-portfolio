@@ -42,6 +42,11 @@ html,body{max-width:100%}
 td[dir="ltr"]{unicode-bidi:isolate}
 
 .tablewrap.wide table{min-width:600px}
+
+.tablewrap{position:relative}
+.tablewrap::before,.tablewrap::after{content:"";position:absolute;top:0;bottom:0;width:26px;pointer-events:none;z-index:1}
+.tablewrap::before{right:0;background:linear-gradient(to left,rgba(255,255,255,.96),rgba(255,255,255,0))}
+.tablewrap::after{left:0;background:linear-gradient(to right,rgba(255,255,255,.96),rgba(255,255,255,0))}
 </style>
 </head>
 <body>
@@ -88,7 +93,7 @@ td[dir="ltr"]{unicode-bidi:isolate}
 <tr><td>شامبو 400 مل</td><td dir="ltr">24</td><td dir="ltr">19</td><td dir="ltr">5</td><td dir="ltr">6</td><td>اطلب</td></tr>
 <tr><td>معجون أسنان</td><td dir="ltr">30</td><td dir="ltr">12</td><td dir="ltr">18</td><td dir="ltr">10</td><td>كافي</td></tr>
 <tr><td>صابون</td><td dir="ltr">50</td><td dir="ltr">47</td><td dir="ltr">3</td><td dir="ltr">12</td><td>اطلب</td></tr>
-</table></div><p class="hint">لو الجدول مش ظاهر بالكامل على الموبايل، اسحبه أفقيًا.</p>
+</table></div><p class="hint">إذا لم يظهر الجدول بالكامل على الهاتف، يمكن سحبه أفقيًا.</p>
 <p>في هذا المثال ثلاثة أصناف فقط، وواحد منها راكد (المعجون: 18 قطعة متاحة) واثنان يحتاجان طلبًا. لو كانت الورقة 200 صنف، لعرفت في ثانية أين تضع فلوس الطلب القادم.</p>
 
 <h2>مطابقة الكاش آخر اليوم</h2>

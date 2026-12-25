@@ -32,6 +32,14 @@ nav.more h2{font-size:19px;margin:0 0 10px}
 nav.more a{color:var(--accent)}
 footer{margin:50px 0 0;padding:26px 20px;background:var(--soft);border-top:1px solid var(--line);font-size:15px;color:var(--muted)}
 code{background:#eef1f5;padding:2px 6px;border-radius:4px;font-size:16px;direction:ltr;display:inline-block}
+
+.tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:18px 0;border-radius:8px}
+.tablewrap table{margin:0}
+.tablewrap::-webkit-scrollbar{height:8px}
+.tablewrap::-webkit-scrollbar-thumb{background:#c9cfd8;border-radius:4px}
+.hint{font-size:14px;color:var(--muted);margin:-6px 0 20px}
+html,body{max-width:100%}
+td[dir="ltr"]{unicode-bidi:isolate}
 </style>
 </head>
 <body>
@@ -39,18 +47,20 @@ code{background:#eef1f5;padding:2px 6px;border-radius:4px;font-size:16px;directi
 <main class="wrap">
 <h1>ميزانية شهرية على إكسل: الجدول الذي تستخدمه فعلًا</h1>
 <p class="lead">معظم الميزانيات لا تفشل لأن الأرقام صعبة، بل لأنها تحتاج تسجيلًا يوميًا لا يفعله أحد. هذا الشرح يعطيك جدولًا من خمسة أعمدة فقط، معادلاته جاهزة، وبنودًا مكتوبة بأسماء المصاريف الحقيقية في البيت المصري، ومثال شهر كامل بالأرقام.</p>
+<a class="cta top" href="https://ziadtaha.gumroad.com/l/free-budget-planner-preview">تحميل نموذج الميزانية مجانًا</a>
+
 
 <h2>لماذا تفشل الميزانية الأولى</h2>
 <p>الجدول الذي فيه 40 بندًا يُملأ في أول أسبوع ثم يُترك. ابدأ بـ 8 بنود كبيرة، والباقي بند واحد اسمه "متفرقات". الهدف في الشهر الأول ليس الدقة، بل أن تُكمل الشهر.</p>
 
 <h2>الجدول: خمسة أعمدة فقط</h2>
-<table>
+<div class="tablewrap"><table>
 <tr><th>البند</th><th>المخطط</th><th>الفعلي</th><th>الفرق</th><th>ملاحظة</th></tr>
-<tr><td>إيجار</td><td>4,500</td><td>4,500</td><td>0</td><td></td></tr>
-<tr><td>كهرباء ومياه وغاز</td><td>900</td><td>1,150</td><td>-250</td><td>الشهر أطول</td></tr>
-<tr><td>سوبر ماركت</td><td>5,000</td><td>5,800</td><td>-800</td><td>زيارات أكتر</td></tr>
-<tr><td>مواصلات</td><td>1,200</td><td>1,100</td><td>+100</td><td></td></tr>
-</table>
+<tr><td>إيجار</td><td dir="ltr">4,500</td><td dir="ltr">4,500</td><td dir="ltr">0</td><td></td></tr>
+<tr><td>كهرباء ومياه وغاز</td><td dir="ltr">900</td><td dir="ltr">1,150</td><td dir="ltr">-250</td><td>الشهر أطول</td></tr>
+<tr><td>سوبر ماركت</td><td dir="ltr">5,000</td><td dir="ltr">5,800</td><td dir="ltr">-800</td><td>زيارات أكتر</td></tr>
+<tr><td>مواصلات</td><td dir="ltr">1,200</td><td dir="ltr">1,100</td><td dir="ltr">+100</td><td></td></tr>
+</table></div><p class="hint">لو الجدول مش ظاهر بالكامل على الموبايل، اسحبه أفقيًا.</p>
 <p>الفرق هو أهم عمود في الجدول. الميزانية ليست قائمة مصاريف، بل قائمة فروق: أين ذهب ما لم تخطط له.</p>
 
 <h2>المعادلات الجاهزة</h2>
@@ -76,18 +86,18 @@ code{background:#eef1f5;padding:2px 6px;border-radius:4px;font-size:16px;directi
 </ul>
 
 <h2>مثال شهر كامل</h2>
-<table>
+<div class="tablewrap"><table>
 <tr><th>البند</th><th>المخطط</th><th>الفعلي</th><th>الفرق</th></tr>
-<tr><td>إيجار</td><td>4,500</td><td>4,500</td><td>0</td></tr>
-<tr><td>كهرباء ومياه وغاز</td><td>900</td><td>1,150</td><td>-250</td></tr>
-<tr><td>سوبر ماركت</td><td>5,000</td><td>5,800</td><td>-800</td></tr>
-<tr><td>مواصلات</td><td>1,200</td><td>1,100</td><td>+100</td></tr>
-<tr><td>إنترنت وموبايل</td><td>600</td><td>600</td><td>0</td></tr>
-<tr><td>أقساط</td><td>2,000</td><td>2,000</td><td>0</td></tr>
-<tr><td>طوارئ</td><td>700</td><td>300</td><td>+400</td></tr>
-<tr><td>متفرقات</td><td>1,500</td><td>1,900</td><td>-400</td></tr>
+<tr><td>إيجار</td><td dir="ltr">4,500</td><td dir="ltr">4,500</td><td dir="ltr">0</td></tr>
+<tr><td>كهرباء ومياه وغاز</td><td dir="ltr">900</td><td dir="ltr">1,150</td><td dir="ltr">-250</td></tr>
+<tr><td>سوبر ماركت</td><td dir="ltr">5,000</td><td dir="ltr">5,800</td><td dir="ltr">-800</td></tr>
+<tr><td>مواصلات</td><td dir="ltr">1,200</td><td dir="ltr">1,100</td><td dir="ltr">+100</td></tr>
+<tr><td>إنترنت وموبايل</td><td dir="ltr">600</td><td dir="ltr">600</td><td dir="ltr">0</td></tr>
+<tr><td>أقساط</td><td dir="ltr">2,000</td><td dir="ltr">2,000</td><td dir="ltr">0</td></tr>
+<tr><td>طوارئ</td><td dir="ltr">700</td><td dir="ltr">300</td><td dir="ltr">+400</td></tr>
+<tr><td>متفرقات</td><td dir="ltr">1,500</td><td dir="ltr">1,900</td><td dir="ltr">-400</td></tr>
 <tr><td><strong>الإجمالي</strong></td><td><strong>16,400</strong></td><td><strong>17,350</strong></td><td><strong>-950</strong></td></tr>
-</table>
+</table></div>
 <p>قراءة الجدول: الدخل 18,000، المصروف 17,350، الباقي 650. الفرق السالب كله جاء من بندين فقط: الكهرباء والسوبر ماركت. هذه هي الفائدة الحقيقية، أن تعرف أين ذهب الفرق بدل أن تشعر به فقط.</p>
 
 <h2>الخطأ الذي يُفشل معظم الميزانيات</h2>

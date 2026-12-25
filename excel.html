@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>أدوات إكسل للمحلات الصغيرة — المخزون والكاش والفواتير</title>
+<meta name="description" content="أربعة أرقام يحتاجها كل محل: المخزون، مبيعات اليوم، الفواتير، والمصاريف. شرح بناء ورقة المخزون بالمعادلات، تنبيه إعادة الطلب، ومطابقة الكاش آخر اليوم. نموذج مجاني للتنزيل.">
+<link rel="canonical" href="https://ziadtaham.github.io/ziad-taha-portfolio/excel.html">
+<style>
+:root{--ink:#16181d;--muted:#5b6472;--line:#e3e6ec;--bg:#ffffff;--soft:#f6f7f9;--accent:#0f766e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",system-ui,-apple-system,sans-serif;font-size:18px;line-height:1.95}
+header{background:#101318;color:#fff;padding:28px 20px}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+header a{color:#c8f3ee;text-decoration:none;font-size:15px}
+h1{font-size:32px;line-height:1.5;margin:28px 0 8px}
+.lead{color:var(--muted);font-size:19px;margin:0 0 28px}
+h2{font-size:24px;margin:38px 0 12px;line-height:1.6}
+h3{font-size:19px;margin:24px 0 8px}
+p{margin:0 0 14px}
+ul,ol{margin:0 0 16px;padding-inline-start:22px}
+li{margin-bottom:8px}
+.box{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:22px 0}
+.box h3{margin-top:0}
+table{width:100%;border-collapse:collapse;margin:18px 0;font-size:16px}
+th,td{border:1px solid var(--line);padding:10px 12px;text-align:right;vertical-align:top}
+th{background:var(--soft);font-weight:600}
+.cta{display:block;background:var(--accent);color:#fff;text-decoration:none;text-align:center;padding:16px 20px;border-radius:10px;font-weight:700;margin:26px 0 10px}
+.small{font-size:15px;color:var(--muted)}
+nav.more{margin:44px 0 0;border-top:1px solid var(--line);padding-top:22px}
+nav.more h2{font-size:19px;margin:0 0 10px}
+nav.more a{color:var(--accent)}
+footer{margin:50px 0 0;padding:26px 20px;background:var(--soft);border-top:1px solid var(--line);font-size:15px;color:var(--muted)}
+code{background:#eef1f5;padding:2px 6px;border-radius:4px;font-size:16px;direction:ltr;display:inline-block}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a href="https://ziadtaham.github.io/ziad-taha-portfolio/">زياد طه</a></div></header>
+<main class="wrap">
+<h1>أدوات إكسل للمحلات الصغيرة: الأربعة أرقام التي تحمي المحل</h1>
+<p class="lead">صاحب المحل لا يحتاج برنامجًا كبيرًا، بل أربعة أرقام صحيحة: كم بضاعة عندي، كم بعت اليوم، كم فاتورة لم تُحصّل، وكم صرفت. الأربعة يمكن أن تعيش في ملف إكسل واحد. هذا الشرح يبني ورقة المخزون بالمعادلات، ويشرح مطابقة الكاش آخر اليوم، وهو الفحص الذي يكشف أغلب الخسائر قبل أن تكبر.</p>
+
+<h2>لماذا تبدأ بالمخزون</h2>
+<p>لأن الخسارة الحقيقية في المحل لا تكون في المبيعات، بل في البضاعة: صنف ناقص لا يعرفه أحد، وصنف راكد دفع فيه فلوسه وجلس شهورًا. ورقة مخزون واحدة تُظهر الاثنين في سطر واحد.</p>
+
+<h2>ورقة المخزون: الأعمدة</h2>
+<table>
+<tr><th>العمود</th><th>ما يُكتب فيه</th></tr>
+<tr><td>كود الصنف</td><td>رقم أو حروف ثابتة لا تتغير</td></tr>
+<tr><td>اسم الصنف</td><td>الاسم كما ينطقه العامل، لا كما في الفاتورة</td></tr>
+<tr><td>الوحدة</td><td>قطعة، كرتونة، كيلو</td></tr>
+<tr><td>سعر الشراء</td><td>آخر سعر شريت به</td></tr>
+<tr><td>سعر البيع</td><td>سعر الرف</td></tr>
+<tr><td>الوارد</td><td>ما دخل هذا الشهر</td></tr>
+<tr><td>المنصرف</td><td>ما خرج هذا الشهر</td></tr>
+<tr><td>المتاح</td><td>معادلة، لا تُكتب بيد</td></tr>
+<tr><td>حد إعادة الطلب</td><td>الرقم الذي تحته تطلب من جديد</td></tr>
+<tr><td>الحالة</td><td>معادلة تكتب: اطلب / كافي</td></tr>
+</table>
+
+<h2>المعادلات</h2>
+<div class="box">
+<h3>المتاح</h3>
+<p><code>=F2-G2</code> أي الوارد ناقص المنصرف. لا تكتب المتاح بيدك أبدًا، لأنه أول رقم يخطئ.</p>
+<h3>الحالة</h3>
+<p><code>=IF(H2&lt;=I2;"اطلب";"كافي")</code> حيث H المتاح وI حد إعادة الطلب. سطر واحد يجعل الورقة تنبهك بدلًا من أن تراجعها بعينك.</p>
+<h3>قيمة المخزون بالتكلفة</h3>
+<p><code>=SUMPRODUCT(H2:H200;D2:D200)</code> أي المتاح مضروبًا في سعر الشراء. هذا هو المال الواقف على الرف.</p>
+<h3>عدد الأصناف التي تحتاج طلبًا</h3>
+<p><code>=COUNTIF(J2:J200;"اطلب")</code> رقم واحد في أعلى الورقة يخبرك بحجم الطلب القادم.</p>
+</div>
+
+<h2>مثال بالأرقام</h2>
+<table>
+<tr><th>الصنف</th><th>الوارد</th><th>المنصرف</th><th>المتاح</th><th>حد الطلب</th><th>الحالة</th></tr>
+<tr><td>شامبو 400 مل</td><td>24</td><td>19</td><td>5</td><td>6</td><td>اطلب</td></tr>
+<tr><td>معجون أسنان</td><td>30</td><td>12</td><td>18</td><td>10</td><td>كافي</td></tr>
+<tr><td>صابون</td><td>50</td><td>47</td><td>3</td><td>12</td><td>اطلب</td></tr>
+</table>
+<p>في هذا المثال ثلاثة أصناف فقط، وواحد منها راكد (المعجون: 18 قطعة متاحة) واثنان يحتاجان طلبًا. لو كانت الورقة 200 صنف، لعرفت في ثانية أين تضع فلوس الطلب القادم.</p>
+
+<h2>مطابقة الكاش آخر اليوم</h2>
+<p>خمس دقائق يوميًا تكفي، وهي أهم من أي تقرير شهري:</p>
+<ol>
+<li>اكتب نقدية بداية اليوم.</li>
+<li>اجمع مبيعات اليوم نقدًا، واطرح المرتجعات.</li>
+<li>اطرح المصاريف المدفوعة من الدرج (مواصلات، بوفيه، صيانة صغيرة).</li>
+<li>الناتج هو المتوقع في الدرج. عُدّه فعليًا.</li>
+<li>الفرق يُكتب في عمود، ولو كان صغيرًا. الفروق الصغيرة اليومية هي التي تصبح كبيرة شهريًا.</li>
+</ol>
+
+<h2>أخطاء تُفسد الملف</h2>
+<ul>
+<li>كتابة المتاح بيد بدل معادلة.</li>
+<li>أعمدة بأسماء مختلفة في كل شهر، فيستحيل تجميعها.</li>
+<li>خلط المخزون بالمبيعات في ورقة واحدة، فتضيع الاثنتان.</li>
+<li>عدم تسجيل المرتجعات، وهي أول ما يجعل الأرقام لا تُطابق.</li>
+</ul>
+
+<h2>حمّل النموذج</h2>
+<p>لوحة متابعة جاهزة بصفحة واحدة، فيها المخزون والحالة والمبيعات اليومية:</p>
+<a class="cta" href="https://ziadtaha.gumroad.com/l/free-excel-toolkit-preview">تنزيل نموذج أدوات المحل مجانًا</a>
+<p class="small">ولمن يريد الحزمة الكاملة: ست أدوات إكسل (عيادة، محل، مستقل، فواتير) في 30 ورقة عمل، في <a href="https://ziadtaha.gumroad.com/l/uuvtdf">حزمة أدوات إكسل للأعمال الصغيرة</a>.</p>
+
+<nav class="more">
+<h2>صفحات أخرى قد تحتاجها</h2>
+<ul>
+<li><a href="proposal.html">قالب عرض سعر جاهز: الأجزاء السبعة</a></li>
+<li><a href="budget.html">ميزانية شهرية على إكسل: الجدول والمعادلات</a></li>
+<li><a href="ramadan.html">خطة رمضان: أربعة أسابيع مرتبة</a></li>
+<li><a href="cv.html">نموذج سيرة ذاتية جاهز بالعربي</a></li>
+</ul>
+</nav>
+</main>
+<footer><div class="wrap">زياد طه — قوالب وأدوات عربية جاهزة. <a href="https://ziadtaha.gumroad.com/">كل المنتجات</a></div></footer>
+</body>
+</html>
